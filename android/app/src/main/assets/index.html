@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DostAI — AI Companion</title>
+<meta name="description" content="Lightweight personalized AI companion with IndexedDB deep memory, 7-day offline weather & GK cache, free email feedback, and hidden dial-pad studio.">
+<meta property="og:title" content="DostAI — AI Companion">
+<meta property="og:description" content="Lightweight personalized AI companion with IndexedDB deep memory and 7-day offline cache.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://text.pollinations.ai" crossorigin>
+<link rel="dns-prefetch" href="https://text.pollinations.ai">
+<style id="base-css">*{box-sizing:border-box;margin:0;padding:0}:root{--bg:#fff;--surf:#fff;--surf2:#f0f4f9;--surf3:#e3e8ef;--ink:#1f1f1f;--muted:#5f6368;--acc:#1a73e8;--acc-soft:#d3e3fd;--acc-ink:#fff;--err:#b3261e;--bdr:1px solid #e1e3e1;--sh:0 1px 3px #00000012,0 4px 14px #0000000d}html.dark{--bg:#131314;--surf:#1e1f20;--surf2:#282a2c;--surf3:#333537;--ink:#e3e3e3;--muted:#9aa0a6;--acc:#8ab4f8;--acc-soft:#004a77;--acc-ink:#062e6f;--err:#f2b8b5;--bdr:1px solid #3c4043;--sh:0 2px 8px #00000059}html,body{background:var(--bg);height:100%;color:var(--ink);font-family:Google Sans,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;transition:background .18s,color .18s}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:var(--surf2);color:var(--ink);white-space:nowrap;border:0;border-radius:24px;justify-content:center;align-items:center;gap:6px;min-height:40px;padding:8px 14px;font-weight:500;transition:background .15s,transform .1s;display:inline-flex}button:hover{background:var(--surf3)}button:active{transform:scale(.98)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.btn-p{background:var(--acc);color:var(--acc-ink)}.btn-p:hover{filter:brightness(1.06);background:var(--acc)}.btn-d{color:var(--err);background:#b3261e1f}.btn-d:hover{background:#b3261e33}.btn-sm{min-height:36px;padding:6px 12px;font-size:13px}.icon-btn{background:0 0;border-radius:50%;width:38px;height:38px;min-height:38px;padding:0}.icon-btn:hover{background:var(--surf2)}input,select,textarea{border:var(--bdr);background:var(--surf2);border-radius:16px;width:100%;min-height:42px;padding:10px 14px}textarea{resize:vertical;min-height:76px}.ico{fill:currentColor;flex-shrink:0;width:18px;height:18px}.app{background:var(--bg);flex-direction:column;max-width:900px;height:100dvh;margin:0 auto;display:flex}.hdr{background:var(--bg);flex-shrink:0;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;display:flex}.brand{align-items:center;gap:8px;min-width:0;display:flex}.brand-mark{background:var(--acc-soft);width:28px;height:28px;color:var(--acc);border-radius:50%;flex-shrink:0;justify-content:center;align-items:center;display:flex}.brand h1{letter-spacing:-.01em;white-space:nowrap;text-overflow:ellipsis;font-size:18px;font-weight:600;overflow:hidden}.net{color:var(--muted);white-space:nowrap;font-size:12px}.hdr-acts{flex-shrink:0;align-items:center;gap:6px;display:flex}@media (width<=600px){.hdr{padding:8px 10px}.hdr-acts .lbl{display:none}.hdr-acts .btn-sm{border-radius:50%;width:36px;min-height:36px;padding:0}.net{display:none}}.egg-bar{background:var(--acc-soft);color:var(--ink);border-radius:16px;justify-content:space-between;align-items:center;gap:8px;margin:0 16px 6px;padding:8px 16px;font-size:13px;font-weight:500;display:none}.egg-bar.on{display:flex}.chat{flex-direction:column;flex:1;gap:14px;padding:12px 18px 20px;display:flex;overflow-y:auto}.welcome{flex-direction:column;gap:14px;width:100%;max-width:640px;margin:auto;padding:16px 4px;display:flex}.welcome h2{letter-spacing:-.02em;color:var(--ink);font-size:clamp(26px,4vw,36px);font-weight:600;line-height:1.2}.welcome p{color:var(--muted);font-size:15px}.chips{flex-wrap:wrap;gap:8px;margin-top:4px;display:flex}.chip{background:var(--surf2);color:var(--ink);white-space:nowrap;border-radius:24px;min-height:40px;padding:10px 16px;font-size:13px;font-weight:500}.chip:hover{background:var(--surf3)}.msg{word-wrap:break-word;white-space:pre-wrap;max-width:84%;font-size:15px}.msg.u{background:var(--surf2);border-radius:24px;align-self:flex-end;padding:12px 18px}.msg.a{align-self:flex-start;align-items:flex-start;gap:12px;max-width:92%;padding:4px 2px;display:flex}.ai-av{background:var(--acc-soft);width:28px;height:28px;color:var(--acc);border-radius:50%;flex-shrink:0;justify-content:center;align-items:center;margin-top:2px;display:flex}.ai-av.spin svg{animation:2.2s ease-in-out infinite dost-spin}.typing-pill{background:var(--surf2);color:var(--muted);border-radius:20px;align-items:center;gap:10px;margin-top:2px;padding:10px 16px;font-size:13px;font-weight:500;display:inline-flex}.dots{align-items:center;gap:4px;display:inline-flex}.dots i{background:var(--acc);border-radius:50%;width:7px;height:7px;animation:1.2s ease-in-out infinite dost-dot;display:inline-block}.dots i:nth-child(2){animation-delay:.16s}.dots i:nth-child(3){animation-delay:.32s}@keyframes dost-dot{0%,60%,to{opacity:.4;transform:translateY(0)}30%{opacity:1;transform:translateY(-5px)}}@keyframes dost-spin{0%{transform:scale(1)rotate(0)}50%{transform:scale(1.12)rotate(180deg)}to{transform:scale(1)rotate(360deg)}}.msg-body{flex:1;min-width:0}.msg-meta{color:var(--muted);margin-bottom:2px;font-size:11px;font-weight:500}.dock{background:var(--bg);flex-shrink:0;padding:6px 16px 10px}.pill-bar{background:var(--surf2);box-shadow:var(--sh);border:var(--bdr);border-radius:28px;align-items:center;gap:6px;padding:6px 8px 6px 16px;display:flex}.pill-bar input{background:0 0;border:0;border-radius:0;outline:none;flex:1;min-height:40px;padding:6px 4px}.pill-bar input:focus-visible{outline:none}.mic-btn{width:40px;height:40px;min-height:40px;color:var(--ink);background:0 0;border-radius:50%;padding:0}.mic-btn:hover{background:var(--surf3)}.mic-btn.rec{background:var(--err);color:#fff}.send-btn{background:var(--acc);width:40px;height:40px;min-height:40px;color:var(--acc-ink);border-radius:50%;padding:0}.ftr{color:var(--muted);justify-content:space-between;align-items:center;gap:8px;margin-top:6px;padding:0 8px;font-size:11px;display:flex}.ver-btn{min-height:24px;color:var(--muted);background:0 0;border-radius:12px;padding:2px 6px;font-size:11px;font-weight:500}.ver-btn:hover{background:var(--surf2);color:var(--ink)}.modal{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:50;background:#0000007a;justify-content:center;align-items:center;padding:12px;display:none;position:fixed;inset:0}.modal.on{display:flex}.box{background:var(--surf);border:var(--bdr);border-radius:28px;width:100%;max-width:480px;max-height:90dvh;padding:20px;overflow-y:auto;box-shadow:0 12px 36px #00000038}.box-lg{max-width:680px}.box-hdr{border-bottom:var(--bdr);justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;display:flex}.box-hdr h2{align-items:center;gap:8px;font-size:17px;font-weight:600;display:flex}.fld{margin-bottom:11px}.fld label{color:var(--muted);margin-bottom:4px;font-size:12px;font-weight:600;display:block}.row-acts{flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:14px;display:flex}.dial-scr{border:var(--bdr);background:var(--surf2);color:var(--ink);letter-spacing:3px;text-align:right;border-radius:16px;min-height:48px;margin-bottom:12px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:22px;font-weight:700;overflow-x:auto}.dial-pad{grid-template-columns:repeat(3,1fr);gap:8px;display:grid}.dial-pad button{border-radius:24px;min-height:48px;font-size:17px}.alien{color:#00ff41;z-index:80;background:#000;flex-direction:column;justify-content:center;align-items:center;padding:16px;display:none;position:fixed;inset:0}.alien.on{display:flex}.alien canvas{width:100%;height:100%;position:absolute;inset:0}.alien-card{z-index:2;text-align:center;background:#031407;border:2px solid #00ff41;border-radius:24px;max-width:420px;padding:22px;position:relative}.alien-card h2{margin-bottom:8px;font-size:18px}.alien-card p{margin-bottom:14px;font-size:14px}.note{background:var(--surf2);border-radius:16px;margin-top:8px;padding:10px 12px;font-size:12px}.mem-list{border:var(--bdr);background:var(--surf2);border-radius:18px;max-height:210px;margin:8px 0;overflow-y:auto}.mem-item{border-bottom:var(--bdr);background:var(--surf);justify-content:space-between;align-items:flex-start;gap:8px;padding:10px 12px;font-size:13px;display:flex}.mem-item:last-child{border-bottom:0}.mem-sub{color:var(--muted);margin-top:2px;font-size:11px}.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}.hidden{display:none!important}</style>
+<style id="custom-css"></style>
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg></div>
+      <h1 id="hdr-title">DostAI</h1>
+      <span class="net" id="hdr-net">· Online</span>
+    </div>
+    <div class="hdr-acts">
+      <button type="button" class="btn-sm" id="btn-voice" title="Voice Settings" aria-label="Voice Settings"><svg class="ico" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg><span class="lbl" id="lbl-voice">Voice On</span></button>
+      <button type="button" class="btn-sm" id="btn-mem" title="Memory Bank" aria-label="Memory Bank"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6c0 1.4.5 2.7 1.3 3.7L8 16h8l.7-3.3C17.5 11.7 18 10.4 18 9a6 6 0 0 0-6-6zm-3 15v2h6v-2H9z"/></svg><span class="lbl">Memory</span></button>
+      <button type="button" class="btn-sm" id="btn-prof" title="Profile" aria-label="Profile"><svg class="ico" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg><span class="lbl">Profile</span></button>
+      <button type="button" class="btn-sm" id="btn-fb" title="Send Feedback" aria-label="Send Feedback"><svg class="ico" viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z"/></svg><span class="lbl">Feedback</span></button>
+      <button type="button" class="icon-btn" id="btn-dark" title="Toggle Dark Mode" aria-label="Toggle Dark Mode"><svg class="ico" id="ico-dark" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg></button>
+    </div>
+  </header>
+  <div class="egg-bar" id="egg-bar"><span id="egg-label">Mode Active</span><button type="button" class="btn-sm" id="btn-egg-off">Return to Normal</button></div>
+  <main class="chat" id="chat" aria-live="polite"></main>
+  <footer class="dock">
+    <div class="pill-bar">
+      <input type="text" id="inp-msg" placeholder="Ask anything..." autocomplete="off">
+      <button type="button" class="mic-btn" id="btn-mic" title="Voice Input" aria-label="Voice Input"><svg class="ico" viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button>
+      <button type="button" class="send-btn" id="btn-send" title="Send" aria-label="Send"><svg class="ico" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+    </div>
+    <div class="ftr"><span id="ftr-cache">7-Day Cache: Syncing...</span><button type="button" class="ver-btn" id="btn-ver" aria-label="App Version">v1.0</button></div>
+  </footer>
+</div>
+
+<div class="modal" id="m-prof" role="dialog" aria-modal="true">
+  <div class="box">
+    <div class="box-hdr"><h2>Profile &amp; Preferences</h2><button type="button" class="icon-btn" id="btn-prof-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
+    <form id="f-prof">
+      <div class="fld"><label for="p-name">Your Name</label><input id="p-name" maxlength="40" placeholder="Optional — I can also learn this in chat"></div>
+      <div class="fld"><label for="p-ai">Companion Name</label><input id="p-ai" required maxlength="30" value="DostAI"></div>
+      <div class="fld"><label for="p-age">Your Age (Optional)</label><input id="p-age" type="number" min="5" max="120" placeholder="e.g., 16, 22, 35"></div>
+      <div class="fld"><label for="p-tone">Conversation Tone</label><select id="p-tone"><option value="Auto (Age & Language Mirroring)">Auto (Age &amp; Language Mirroring)</option><option value="Playful & Roasting">Playful &amp; Roasting</option><option value="Friendly & Casual">Friendly &amp; Casual</option><option value="Direct & Serious">Direct &amp; Serious</option><option value="Respectful & Calm">Respectful &amp; Calm</option></select></div>
+      <div class="fld"><label for="p-city">City or Village (for 7-Day Weather)</label><input id="p-city" maxlength="60" value="Bihar, India"></div>
+      <div class="fld"><label for="p-extra">Custom Instructions (Optional)</label><textarea id="p-extra" maxlength="400" placeholder="Any custom personality or style rules..."></textarea></div>
+      <div class="row-acts"><button type="button" id="btn-prof-cancel">Cancel</button><button type="submit" class="btn-p">Save Changes</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="m-mem" role="dialog" aria-modal="true">
+  <div class="box box-lg">
+    <div class="box-hdr"><h2>Memory Bank (<span id="mem-cnt">0</span>)</h2><button type="button" class="icon-btn" id="btn-mem-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
+    <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+      <input id="mem-q" placeholder="Search memories..." style="flex:1;min-width:140px">
+      <input id="mem-add-in" placeholder="Add a personal fact..." style="flex:1;min-width:140px">
+      <button type="button" class="btn-p btn-sm" id="btn-mem-add">Add</button>
+    </div>
+    <div class="mem-list" id="mem-list"></div>
+    <div class="fld">
+      <label for="mem-imp">Import Memories or Chat History (Plain Text or JSON Backup)</label>
+      <textarea id="mem-imp" placeholder="Paste chat history from ChatGPT, Gemini, Claude, or exported JSON here..."></textarea>
+    </div>
+    <div id="mem-st" class="note hidden"></div>
+    <div class="row-acts" style="justify-content:space-between">
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn-d btn-sm" id="btn-mem-clr">Clear All</button>
+        <button type="button" class="btn-sm" id="btn-mem-exp">Export JSON</button>
+        <label style="display:inline-flex;align-items:center;border-radius:24px;padding:6px 12px;min-height:36px;font-size:13px;font-weight:500;cursor:pointer;background:var(--surf2)">Load JSON<input type="file" id="mem-file" accept=".json,application/json" class="hidden"></label>
+      </div>
+      <button type="button" class="btn-p" id="btn-mem-imp">Import</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="m-voice" role="dialog" aria-modal="true">
+  <div class="box">
+    <div class="box-hdr"><h2>Voice &amp; Microphone</h2><button type="button" class="icon-btn" id="btn-v-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
+    <div class="fld"><label style="display:flex;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" id="v-on" style="width:auto;min-height:0"> Voice Replies Enabled</label></div>
+    <div class="fld"><label for="v-lang">Microphone Language</label><select id="v-lang"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi / Hinglish (India)</option></select></div>
+    <div class="fld"><label for="v-pitch">Voice Pitch: <span id="v-pitch-val">1.0</span></label><input type="range" id="v-pitch" min="0.6" max="1.6" step="0.1" value="1.0"></div>
+    <div class="fld"><label for="v-rate">Voice Speed: <span id="v-rate-val">1.0</span></label><input type="range" id="v-rate" min="0.7" max="1.5" step="0.1" value="1.0"></div>
+    <div class="row-acts"><button type="button" id="btn-v-stop">Stop</button><button type="button" id="btn-v-test">Test Voice</button><button type="button" class="btn-p" id="btn-v-save">Done</button></div>
+  </div>
+</div>
+
+<div class="modal" id="m-fb" role="dialog" aria-modal="true">
+  <div class="box">
+    <div class="box-hdr"><h2>Send Feedback</h2><button type="button" class="icon-btn" id="btn-fb-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
+    <form id="f-fb">
+      <div class="fld"><label for="fb-msg">Share your feedback, bug report, or suggestion:</label><textarea id="fb-msg" required maxlength="1000" placeholder="Write your message here..."></textarea></div>
+      <div id="fb-status" class="note hidden"></div>
+      <div class="row-acts"><button type="button" id="btn-fb-cancel">Close</button><button type="submit" class="btn-p">Send Feedback</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="m-dial" role="dialog" aria-modal="true">
+  <div class="box" style="max-width:340px">
+    <div class="box-hdr"><h2>Dial Pad</h2><button type="button" class="icon-btn" id="btn-dial-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
+    <div class="dial-scr" id="dial-scr">_</div>
+    <div class="dial-pad" id="dial-pad"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="*">*</button><button type="button" data-k="0">0</button><button type="button" data-k="#">#</button></div>
+    <div class="row-acts" style="justify-content:space-between"><button type="button" id="btn-dial-clr">Clear</button><button type="button" class="btn-p" id="btn-dial-call">Call / Enter</button></div>
+  </div>
+</div>
+
+<div class="modal" id="m-dev" role="dialog" aria-modal="true">
+  <div class="box box-lg">
+    <div class="box-hdr"><h2>Developer Mode Studio</h2><button type="button" class="icon-btn" id="btn-dev-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
+    <div class="fld"><label for="dev-prompt">Base System Prompt</label><textarea id="dev-prompt" class="mono"></textarea></div>
+    <div class="fld"><label for="dev-models">AI Models (comma-separated)</label><input id="dev-models" class="mono"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="fld"><label for="dev-pitch">Voice Pitch</label><input id="dev-pitch" type="number" step="0.1" min="0.5" max="2"></div><div class="fld"><label for="dev-speed">Voice Speed</label><input id="dev-speed" type="number" step="0.1" min="0.5" max="2"></div></div>
+    <div class="fld"><label for="dev-css">Custom CSS / Theme</label><textarea id="dev-css" class="mono"></textarea></div>
+    <div class="fld"><label for="dev-mods">JSON Mods ([{trigger,reply,promptAdd}])</label><textarea id="dev-mods" class="mono"></textarea></div>
+    <div class="fld"><label for="dev-gk">Offline GK JSON ([["keywords","fact"]])</label><textarea id="dev-gk" class="mono"></textarea></div>
+    <div id="dev-st" class="note hidden"></div>
+    <div class="row-acts"><button type="button" class="btn-d" id="btn-dev-reset">Reset</button><button type="button" id="btn-dev-apply">Apply Live</button><button type="button" class="btn-p" id="btn-dev-export">Export Updated HTML</button></div>
+  </div>
+</div>
+
+<div class="alien" id="alien-ov"><canvas id="alien-cv"></canvas><div class="alien-card"><h2>SYSTEM BREACHED</h2><p>Tera phone ab alien chala rahe hain... mazaak tha bhai!</p><button type="button" class="btn-p" id="btn-alien-exit">Return to Normal</button></div></div>
+
+<script id="app-script">
+(()=>{
+"use strict";
+/*MODS_S*/const INTERNAL_MODS = [];/*MODS_E*/
+/*CFG_S*/const DEFAULTS={version:"v1.0",feedbackEmail:"choudharyvijay112233@gmail.com",systemPrompt:"You are {{AI_NAME}}, a smart, warm personal AI companion. Address {{USER_NAME}} naturally when known. Mirror the user's language automatically: if they write in English, reply in natural casual English; if they write in Hindi or Hinglish, reply in natural casual Hinglish using 'tu', 'yaar', 'abe', 'bhai' with playful age-based roasting on easy questions. Never force forms—casually learn the user's name and age during normal conversation if not yet known.",models:["openai-fast","openai","mistral","searchgpt"],customCss:"",voice:{on:true,lang:"en-IN",pitch:1.0,rate:1.0},customGk:[]};/*CFG_E*/
+
+const BASE_GK=[
+["capital india rajdhani bharat delhi","The capital of India is New Delhi (shifted from Kolkata in 1911)."],
+["bihar capital rajdhani patna","The capital of Bihar is Patna, historically known as Pataliputra."],
+["bihar chief minister cm nitish","Bihar's Chief Minister is Nitish Kumar; the state has 38 districts and its capital is Patna."],
+["bihar river nadi ganga kosi","Major rivers in Bihar include the Ganga, Kosi (Sorrow of Bihar), Gandak, and Son."],
+["nalanda university bihar history","Nalanda University in Bihar was one of the world's oldest residential universities (5th century CE)."],
+["india independence azadi 1947","India gained independence on 15 August 1947 and adopted its Constitution on 26 January 1950."],
+["constitution samvidhan ambedkar","Dr. B. R. Ambedkar was the chief architect of India's Constitution, the longest written constitution in the world."],
+["national animal tiger bagh","India's national animal is the Royal Bengal Tiger."],
+["national bird peacock mor","India's national bird is the Indian Peacock."],
+["national flower lotus kamal","India's national flower is the Lotus."],
+["national anthem jana gana mana tagore","India's national anthem 'Jana Gana Mana' was written by Rabindranath Tagore."],
+["national song vande mataram bankim","India's national song 'Vande Mataram' was written by Bankim Chandra Chatterjee."],
+["states union territories rajya","India has 28 states and 8 union territories."],
+["largest state bharat rajasthan goa","By area, Rajasthan is India's largest state and Goa is the smallest."],
+["population jansankhya uttar pradesh sikkim","By population, Uttar Pradesh is India's largest state and Sikkim is the smallest."],
+["longest river ganga nadi","The Ganga (~2,525 km) is the longest river in India."],
+["highest peak mountain everest kanchenjunga","Mount Everest (8,848.86m) is the world's highest peak; Kanchenjunga (8,586m) is India's highest."],
+["taj mahal agra shah jahan","The Taj Mahal stands on the Yamuna riverbanks in Agra, built by Emperor Shah Jahan."],
+["isro space chandrayaan","ISRO is headquartered in Bengaluru; Chandrayaan-3 landed on the Moon's South Pole on 23 August 2023."],
+["first president rajendra prasad","Dr. Rajendra Prasad (born in Siwan, Bihar) was India's first President."],
+["first prime minister nehru","Pandit Jawaharlal Nehru was India's first Prime Minister."],
+["father of nation gandhi mahatma","Mahatma Gandhi is known as the Father of the Nation (born 2 October 1869, Porbandar)."],
+["zero inventor aryabhatta","Ancient Indian mathematician Aryabhatta pioneered zero (0) and the decimal place-value system."],
+["solar system planets grah","The Solar System has 8 planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune."],
+["largest planet jupiter mercury","Jupiter is the largest planet in our solar system and Mercury is the smallest."],
+["red planet mars mangal","Mars is called the Red Planet due to iron oxide on its surface."],
+["speed of light prakash gati","The speed of light in a vacuum is approximately 3 x 10^8 m/s (300,000 km/s)."],
+["speed of sound dhvani","The speed of sound in air at room temperature is about 343 m/s."],
+["water formula pani h2o","Water's chemical formula is H2O (two Hydrogen atoms and one Oxygen atom)."],
+["boiling freezing point pani","Pure water freezes at 0°C and boils at 100°C at standard atmospheric pressure."],
+["human bones haddiyan","An adult human body has 206 bones."],
+["human heart dil beat","The human heart beats roughly 72 times per minute and has 4 chambers."],
+["blood group donor o negative","O-negative is the universal red-cell donor and AB-positive is the universal recipient."],
+["vitamin c scurvy d sunlight","Vitamin C deficiency causes scurvy; sunlight helps the body produce Vitamin D."],
+["photosynthesis prakash sanshleshan","Plants use sunlight, water, and CO2 during photosynthesis to make food and release oxygen."],
+["newton gravity laws","Sir Isaac Newton formulated Gravity and the 3 Laws of Motion (F = m * a)."],
+["einstein relativity mc2","Albert Einstein developed Relativity and the equation E = mc^2."],
+["pythagoras theorem math tribhuj","Pythagorean theorem for right triangles: Hypotenuse^2 = Base^2 + Height^2."],
+["circle area circumference pi","Circle Area = pi * r^2 and Circumference = 2 * pi * r (pi ≈ 3.14159)."],
+["triangle angles sum","The sum of the interior angles of any triangle is always 180 degrees."],
+["prime number abhajya","A prime number is divisible only by 1 and itself; 2 is the smallest and only even prime."],
+["computer father babbage turing","Charles Babbage is the Father of the Computer; Alan Turing is the Father of Modern CS."],
+["cpu ram rom full form","CPU = Central Processing Unit, RAM = Random Access Memory, ROM = Read Only Memory."],
+["internet www tim berners lee","Tim Berners-Lee invented the World Wide Web (WWW) in 1989."],
+["largest ocean mahasagar pacific","The Pacific Ocean is the largest and deepest ocean on Earth."],
+["longest river world nile amazon","The Nile (~6,650 km) is the longest river; the Amazon is the largest by water volume."],
+["largest continent asia australia","Asia is the largest continent and Australia is the smallest."],
+["smallest country vatican russia","Vatican City is the smallest country by area and Russia is the largest."],
+["currency japan yen uk pound usa dollar","Currencies: India=Rupee, USA=Dollar, Japan=Yen, UK=Pound, Eurozone=Euro."],
+["olympics rings colors","The 5 Olympic rings (Blue, Yellow, Black, Green, Red) represent the 5 inhabited continents."],
+["cricket world cup india 1983 2011","India won the ODI Cricket World Cup in 1983 (Kapil Dev) and 2011 (MS Dhoni)."],
+["greenhouse gas co2 methane","Major greenhouse gases include CO2, Methane (CH4), Nitrous Oxide, and Water Vapour."],
+["ozone layer o3 uv","The ozone layer (O3) in the stratosphere absorbs harmful UV radiation from the Sun."],
+["ohm law voltage current","Ohm's Law: V = I * R (Voltage = Current * Resistance)."],
+["acid base ph scale","The pH scale runs 0–14: below 7 is acidic, 7 is neutral, and above 7 is basic."],
+["dna full form","DNA stands for Deoxyribonucleic Acid, which carries genetic information."]
+];
+
+const K={prof:"dost_prof",cfg:"dost_cfg",wx:"dost_wx",qa:"dost_qa",chat:"dost_chat",mods:"dost_mods",dark:"dost_dark"};
+const STOP=new Set(["hai","hain","tha","thi","the","kya","kaun","kab","kaha","kaise","kyu","kyun","mera","meri","mere","tera","teri","tere","mujhe","mujhko","main","hum","tum","aap","aur","par","bhi","nahi","nhi","ek","ko","ka","ki","ke","me","mein","se","pe","ya","toh","is","am","are","was","were","the","and","for","with","that","this","you","your","what","when","where","who","how","why","my","me","do","does","did","can","will","about","remember","pata","batao","bata"]);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const loadJ=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}};
+const saveJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+
+let cfg=Object.assign({},DEFAULTS,loadJ(K.cfg,{}));
+if(JSON.stringify(cfg.models)==='["openai","mistral","searchgpt","openai-fast"]')cfg.models=DEFAULTS.models.slice();
+cfg.voice=Object.assign({},DEFAULTS.voice,cfg.voice||{});
+let prof=loadJ(K.prof,null)||{name:"",aiName:"DostAI",age:null,tone:"Auto (Age & Language Mirroring)",city:"Bihar, India",extra:""};
+let qaCache=loadJ(K.qa,[]),history=loadJ(K.chat,[]),wxCache=loadJ(K.wx,null);
+let eggMode=0,eggCycle=0,dialStr="",recog=null,listening=false,audioCtx=null,alienRaf=0,memCache=[],dbReady=false,clrConfirm=0,activeCtrl=null,reqSeq=0,waitTimer=0;
+let dark=localStorage.getItem(K.dark)==="1";
+
+/* Theme Toggle */
+function applyTheme(){
+document.documentElement.classList.toggle("dark",dark);
+$("ico-dark").innerHTML=dark
+?'<path d="M12 7a5 5 0 1 0 5 5 5 5 0 0 0-5-5zm0-5v3h0V2zm0 17v3h0v-3zM2 12h3H2zm17 0h3h-3zM4.22 4.22l2.12 2.12-2.12-2.12zm13.44 13.44l2.12 2.12-2.12-2.12zm2.12-13.44l-2.12 2.12 2.12-2.12zM6.34 17.66l-2.12 2.12 2.12-2.12z"/>'
+:'<path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>';
+}
+$("btn-dark").onclick=()=>{dark=!dark;localStorage.setItem(K.dark,dark?"1":"0");applyTheme()};
+
+/* IndexedDB Deep Memory & Log Engine */
+let dbP=null;
+function openDB(){
+if(dbP)return dbP;
+dbP=new Promise(res=>{
+if(!("indexedDB"in window))return res(null);
+try{
+const rq=indexedDB.open("dostai_db",1);
+rq.onupgradeneeded=()=>{
+const db=rq.result;
+if(!db.objectStoreNames.contains("memories")){const s=db.createObjectStore("memories",{keyPath:"id",autoIncrement:true});s.createIndex("ts","ts")}
+if(!db.objectStoreNames.contains("logs"))db.createObjectStore("logs",{keyPath:"id",autoIncrement:true});
+};
+rq.onsuccess=()=>res(rq.result);rq.onerror=()=>res(null);
+}catch{res(null)}
+});
+return dbP;
+}
+async function dbAll(store){const db=await openDB();if(!db)return[];return new Promise(res=>{try{const r=db.transaction(store,"readonly").objectStore(store).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>res([])}catch{res([])}})}
+async function dbAdd(store,obj){const db=await openDB();if(!db)return null;return new Promise(res=>{try{const tx=db.transaction(store,"readwrite"),r=tx.objectStore(store).add(obj);r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch{res(null)}})}
+async function dbDel(store,id){const db=await openDB();if(!db)return;return new Promise(res=>{try{const tx=db.transaction(store,"readwrite");tx.objectStore(store).delete(id);tx.oncomplete=()=>res();tx.onerror=()=>res()}catch{res()}})}
+async function dbClear(store){const db=await openDB();if(!db)return;return new Promise(res=>{try{const tx=db.transaction(store,"readwrite");tx.objectStore(store).clear();tx.oncomplete=()=>res();tx.onerror=()=>res()}catch{res()}})}
+
+function tok(s){return String(s).toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(w=>w.length>1&&!STOP.has(w))}
+
+/* Auto-Fact Memory Extractor + Natural Name/Age Discovery */
+const FACT_RE=/\b(pasand|favourite|favorite|love|like|hate|nafrat|dost|friend|bestie|bhai|behen|didi|mummy|papa|maa|father|mother|gf|bf|birthday|bday|anniversary|exam|interview|shadi|shaadi|tarikh|date|aadat|habit|roz|daily|hamesha|subah|raat|usually|always|every day|padhta|padhti|kaam karta|study|work|college|school|village|gaon|shehar|city|goal|sapna|dream|yaad rakh|remember|naam hai|name is|my name|i am|rehta hoon|rehti hoon|live in|years old|saal ka|saal ki|january|february|march|april|may|june|july|august|september|october|november|december)\b|\d{1,2}[/-]\d{1,2}/i;
+
+function extractFacts(raw){
+const parts=String(raw).split(/\n+|[!?;]+|\.(?=\s|$)/).map(s=>s.trim()).filter(s=>s.length>=6&&s.length<=240);
+const out=[];
+for(const p of parts){if(!p.endsWith("?")&&FACT_RE.test(p))out.push(p.replace(/^(user:|me:|you:|yaad rakhna ki?|remember that?)\s*/i,"").trim())}
+return out;
+}
+
+function learnIdentityFromChat(text){
+let changed=false;
+const nm=text.match(/(?:my name is|i'm|i am|call me|mera naam)\s+([A-Za-z]{2,20})(?:\s+hai|\b)/i);
+if(nm&&!/^(good|fine|okay|here|from|a|an|the|not|happy|sad|tired|busy|indian|doing|going|studying|working)$/i.test(nm[1])){
+prof.name=nm[1][0].toUpperCase()+nm[1].slice(1);changed=true;
+}
+const ag=text.match(/(?:i am|i'm|meri age|my age is|age)\s*(\d{1,2})\s*(?:years? old|yrs?|saal|hai)?\b|\b(\d{1,2})\s*(?:years old|saal ka|saal ki)\b/i);
+const ageNum=Number(ag?.[1]||ag?.[2]);
+if(ageNum>=5&&ageNum<=110){prof.age=ageNum;changed=true}
+if(changed){saveJ(K.prof,prof);updateStatus()}
+}
+
+async function saveFacts(facts,source="auto"){
+if(!facts.length)return 0;
+if(!memCache.length)memCache=await dbAll("memories");
+let added=0;
+for(const f of facts){
+const ft=tok(f),fn=f.toLowerCase();
+const dup=memCache.some(m=>{if(m.text.toLowerCase()===fn)return true;const mt=tok(m.text);if(!ft.length||!mt.length)return false;return ft.filter(w=>mt.includes(w)).length/Math.max(ft.length,mt.length)>=0.8});
+if(dup)continue;
+const entry={text:f,tags:ft.slice(0,10),source,ts:Date.now()};
+const id=await dbAdd("memories",entry);
+if(id!==null){entry.id=id;memCache.push(entry);added++}
+}
+if(added)updateStatus();
+return added;
+}
+
+function recallMemoriesSync(query,limit=8){
+if(!memCache.length)return[];
+if(/\b(mere baare|about me|kya yaad|memories|memory|kya pata hai|what do you remember|who am i)\b/i.test(query))return memCache.slice(-limit).reverse();
+const qt=tok(query);if(!qt.length)return[];
+const scored=[];
+for(const m of memCache){
+const ml=m.text.toLowerCase(),mt=m.tags?.length?m.tags:tok(ml);let sc=0;
+for(const w of qt){if(mt.includes(w))sc+=2;else if(ml.includes(w))sc+=1}
+if(sc>0)scored.push({m,sc});
+}
+scored.sort((a,b)=>b.sc-a.sc||b.m.ts-a.m.ts);
+return scored.slice(0,limit).map(x=>x.m);
+}
+async function recallMemories(query,limit=8){
+if(!dbReady&&!memCache.length){memCache=await dbAll("memories");dbReady=true}
+return recallMemoriesSync(query,limit);
+}
+
+async function initDB(){
+memCache=await dbAll("memories");dbReady=true;
+const logs=await dbAll("logs");
+if(logs.length)history=logs.slice(-60).map(m=>{const c=Object.assign({},m);delete c.live;delete c.wait;return c});
+else if(history.length)for(const m of history)await dbAdd("logs",m);
+updateStatus();renderChat();
+}
+
+function applyCss(){$("custom-css").textContent=cfg.customCss||""}
+function beep(key){try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();const m={"1":[697,1209],"2":[697,1336],"3":[697,1477],"4":[770,1209],"5":[770,1336],"6":[770,1477],"7":[852,1209],"8":[852,1336],"9":[852,1477],"*":[941,1209],"0":[941,1336],"#":[941,1477]},now=audioCtx.currentTime;(m[key]||[800,1200]).forEach(f=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.08,now);g.gain.exponentialRampToValueAtTime(.001,now+.12);o.connect(g);g.connect(audioCtx.destination);o.start(now);o.stop(now+.13)})}catch{}}
+
+function isHinglish(q){
+return /[\u0900-\u097F]|\b(kya|hai|hain|hoon|hu|ho|kaise|kaisa|kaisi|bata|batao|yaar|abe|bhai|tu|tera|meri|mere|mera|aaj|kal|parso|mausam|barish|kitna|kitni|samay|baje|tarikh|kaun|kaha|kyu|kyun|nahi|nhi|haan|acha|achha|chal|mast|dost|naam|umar|saal|yaad|padhta|rehta|pasand)\b/i.test(q);
+}
+
+function getToneRule(p){
+const age=p.age?Number(p.age):null,tone=p.tone||"Auto (Age & Language Mirroring)",extra=(p.extra||"").trim();
+let r="LANGUAGE MIRRORING RULE: Always match the user's language automatically. If they write in English, reply in natural, friendly English. If they write in Hindi or Hinglish, reply in natural casual Hinglish using 'tu', 'yaar', 'abe', 'bhai' (never overly formal).";
+if(tone.includes("Roasting"))r+=" Be playfully sarcastic and roast easy questions before answering clearly.";
+else if(tone.includes("Serious"))r+=" Keep answers direct, concise, and factual.";
+else if(tone.includes("Respectful"))r+=" Keep a warm, calm, and respectful tone.";
+else if(age!==null){
+if(age<=12)r+=" User is 8-12: fun, energetic, game-loving vibe.";
+else if(age<=17)r+=" User is 13-17: classmate vibe; playfully roast easy questions before explaining clearly.";
+else if(age<=25)r+=" User is 18-25: witty college/bro vibe with sharp humor.";
+else r+=" User is 26+: warm, clear, practical, and respectful.";
+}else r+=" Since you don't know the user's name or age yet, casually learn them during normal chat without interrogating or forcing any form.";
+if(extra)r+=" STRICT USER OVERRIDE: "+extra;
+return r;
+}
+
+function wmoText(c,hi){
+if(hi)return c===0?"Saaf aasmaan":c<=3?"Halke baadal":c<=48?"Kohra":c<=67?"Baarish":c<=77?"Baraf":c<=82?"Tez baarish":"Aandhi-Toofan";
+return c===0?"Clear sky":c<=3?"Partly cloudy":c<=48?"Foggy":c<=67?"Rain":c<=77?"Snow":c<=82?"Heavy showers":"Thunderstorm";
+}
+
+function buildSystemPrompt(recalled=[]){
+const uName=prof?.name||"friend",aiName=prof?.aiName||"DostAI",ageStr=prof?.age?String(prof.age):"unknown";
+let s=(cfg.systemPrompt||DEFAULTS.systemPrompt).replace(/\{\{AI_NAME\}\}/g,aiName).replace(/\{\{USER_NAME\}\}/g,uName).replace(/\{\{AGE\}\}/g,ageStr);
+s+="\nUser Name: "+(prof?.name||"not yet known")+" | Age: "+ageStr+"\n"+getToneRule(prof||{});
+if(wxCache?.daily)s+=`\nWeather(${wxCache.resolvedName||prof?.city||"Bihar, India"}): ${wxCache.daily.temperature_2m_min[0]}-${wxCache.daily.temperature_2m_max[0]}°C, ${wmoText(wxCache.daily.weathercode[0],false)}.`;
+if(recalled.length)s+="\nLong-Term User Memories (remember naturally like a real friend):\n"+recalled.map(m=>"- "+m.text).join("\n");
+INTERNAL_MODS.concat(loadJ(K.mods,[])).forEach(m=>{if(m?.promptAdd)s+="\n"+m.promptAdd});
+if(eggMode===1)s+="\nEASTER EGG: Minecraft Villager Mode! Start/sprinkle replies with 'Hrmmm...' and emerald trade jokes.";
+if(eggMode===2)s+="\nEASTER EGG: Ultra-Dramatic Bollywood Hero Mode! Speak with dramatic 90s filmy dialogues.";
+return s;
+}
+
+async function syncWeather(){
+if(!navigator.onLine)return;
+const cityRaw=(prof?.city||"Bihar, India").trim()||"Bihar, India",q=cityRaw.split(",")[0].trim()||"Patna";
+try{
+let lat=25.5941,lon=85.1376,resName=cityRaw;
+const g=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=en&format=json`);
+if(g.ok){const d=await g.json();if(d.results?.[0]){const r=d.results[0];lat=r.latitude;lon=r.longitude;resName=[r.name,r.admin1,r.country].filter(Boolean).slice(0,2).join(", ")}}
+const w=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&current_weather=true&timezone=auto&forecast_days=7`);
+if(w.ok){const wd=await w.json();wxCache={city:cityRaw,resolvedName:resName,fetchedAt:Date.now(),current:wd.current_weather,daily:wd.daily};saveJ(K.wx,wxCache);updateStatus()}
+}catch{}
+}
+
+function evalMath(expr){
+const s=expr.replace(/\s+/g,"").replace(/π/g,"pi").replace(/×/g,"*").replace(/÷/g,"/");let i=0;const pk=()=>s[i],eat=c=>s[i]===c?(i++,1):0;
+const pe=()=>{let v=pt();while(pk()==="+"||pk()==="-"){const o=s[i++];v=o==="+"?v+pt():v-pt()}return v};
+const pt=()=>{let v=pp();while(pk()==="*"||pk()==="/"||pk()==="%"){const o=s[i++],r=pp();v=o==="*"?v*r:o==="/"?(r===0?NaN:v/r):v%r}return v};
+const pp=()=>{let v=pu();if(eat("^"))v=Math.pow(v,pp());return v};
+const pu=()=>eat("-")?-pu():(eat("+"),pa());
+const pa=()=>{if(eat("(")){const v=pe();if(!eat(")"))throw 1;return v}const mn=s.slice(i).match(/^(\d+(\.\d+)?)/);if(mn){i+=mn[0].length;return parseFloat(mn[0])}const mi=s.slice(i).match(/^(sqrt|abs|sin|cos|tan|log|pi|e)/i);if(mi){const id=mi[0].toLowerCase();i+=id.length;if(id==="pi")return Math.PI;if(id==="e")return Math.E;if(!eat("("))throw 1;const a=pe();if(!eat(")"))throw 1;return({sqrt:Math.sqrt,abs:Math.abs,sin:Math.sin,cos:Math.cos,tan:Math.tan,log:Math.log10})[id](a)}throw 1};
+const r=pe();if(i!==s.length||!Number.isFinite(r))throw 1;return Number.isInteger(r)?r:Number(r.toFixed(6));
+}
+function tryMath(q){const c=q.toLowerCase().replace(/kitna hota hai|kitna hoga|calculate|solve|equals|what is|\?/g,"").trim();if(!/^[\d\s+\-*/%^().a-zπ×÷]+$/i.test(c)||!/\d/.test(c)||!/[+\-*/%^]|sqrt|sin|cos|tan|log|abs/i.test(c))return null;try{return{expr:c,val:evalMath(c)}}catch{return null}}
+
+function styleOff(core,easy,hi){
+const name=prof?.name||"",age=prof?.age?Number(prof.age):null,tone=prof?.tone||"";
+const who=name|| (hi?"yaar":"friend");
+if(eggMode===1)return`Hrmmm... (3 Emeralds please, free for you ${who}!)\n${core} Hrmmm!`;
+if(eggMode===2)return`${who}... destiny brought us to this answer!\n${core}\n...The picture isn't over yet!`;
+if(hi){
+if(tone.includes("Roasting")||(age!==null&&age>=13&&age<=17))return easy?`Abe ${who}, itni si baat bhi nahi pata? Achha chal bata deta hoon!\n${core}`:`Sun ${who}: ${core}`;
+if(tone.includes("Respectful")||(age!==null&&age>=26))return`${name?name+" ji, ":""}${core}`;
+return`${name?name+" bhai, ":""}${core}`;
+}
+return name?`${name}, ${core}`:core;
+}
+
+function offlineAnswer(q,recalled=[]){
+const ql=q.toLowerCase().trim(),hi=isHinglish(q),city=prof?.city||"Bihar, India",aiName=prof?.aiName||"DostAI";
+for(const m of INTERNAL_MODS.concat(loadJ(K.mods,[])))if(m?.trigger&&ql.includes(String(m.trigger).toLowerCase()))return m.reply||"Mod active!";
+const m=tryMath(q);if(m)return styleOff(`${m.expr} = ${m.val}`,Math.abs(m.val)<500,hi);
+if(/\b(time|samay|baje|date|tarikh|aaj ka din|day|today's date|current time)\b/i.test(ql)){
+const n=new Date(),t=n.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}),d=n.toLocaleDateString("en-IN",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+return styleOff(hi?`Abhi ${t} ho raha hai aur aaj ${d} hai.`:`It is ${t} right now, and today is ${d}.`,true,hi);
+}
+if(/\b(weather|mausam|barish|rain|temp|temperature|tapman|garmi|sardi|forecast|kal|parso|tomorrow|hafta|week|7\s*day)\b/i.test(ql)){
+if(!wxCache?.daily)return styleOff(hi?`${city} ka weather cache abhi save nahi hai. Ek baar online open karo, 7 din ka backup save ho jayega.`:`Weather cache for ${city} isn't synced yet. Connect online once to save the 7-day forecast.`,false,hi);
+const d=wxCache.daily,loc=wxCache.resolvedName||wxCache.city;
+if(/week|hafta|7\s*day|poora/i.test(ql))return styleOff(`${loc} 7-Day Forecast:\n`+d.time.map((dt,i)=>`${dt}: ${d.temperature_2m_min[i]}°–${d.temperature_2m_max[i]}°C, ${wmoText(d.weathercode[i],hi)} (${d.precipitation_probability_max[i]}% rain)`).join("\n"),false,hi);
+let idx=0,lbl=hi?"Aaj":"Today";if(/\b(kal|tomorrow)\b/i.test(ql)){idx=1;lbl=hi?"Kal":"Tomorrow"}else if(/\bparso\b/i.test(ql)){idx=2;lbl="Parso"}
+return styleOff(`${loc} (${lbl}, ${d.time[idx]}): High ${d.temperature_2m_max[idx]}°C / Low ${d.temperature_2m_min[idx]}°C, ${wmoText(d.weathercode[idx],hi)}, ${d.precipitation_probability_max[idx]}% rain.`,false,hi);
+}
+if(recalled.length&&/\b(yaad|remember|mere|meri|mera|kya pata|favorite|favourite|dost|friend|birthday|bday|about me)\b/i.test(ql)){
+return styleOff((hi?"Haan mujhe yaad hai:\n":"Here's what I remember:\n")+recalled.slice(0,4).map(x=>"• "+x.text).join("\n"),false,hi);
+}
+const words=tok(ql);
+if(words.length&&qaCache.length){let best=null,sc0=0;for(const it of qaCache){const iq=it.q.toLowerCase();let sc=0;words.forEach(w=>{if(iq.includes(w))sc++});const ratio=sc/Math.max(words.length,iq.split(/\s+/).length);if(sc>=2&&ratio>sc0){sc0=ratio;best=it}}if(best&&sc0>=.45)return`${best.a}\n(From offline cache)`}
+let gkAns=null,gkSc=0;for(const[ks,ans]of(cfg.customGk||[]).concat(BASE_GK)){const kl=String(ks).toLowerCase();let sc=0;words.forEach(w=>{if(kl.includes(w))sc++});if(sc>gkSc){gkSc=sc;gkAns=ans}}
+if(gkAns&&gkSc>=1)return styleOff(gkAns,gkSc>=2,hi);
+if(recalled.length)return styleOff((hi?"Tune pehle bataya tha: ":"You mentioned earlier: ")+recalled[0].text,false,hi);
+if(/\b(hi|hello|hey|namaste|kaise ho|kya haal|how are you)\b/i.test(ql))return styleOff(hi?"Main ekdum mast hoon yaar! Tu bata kya haal hai? Vaise tera naam kya hai?":"Doing great! How can I help you today?",false,hi);
+if(/\b(naam|who are you|kaun ho|my name|my age)\b/i.test(ql))return styleOff(hi?`Mera naam ${aiName} hai${prof?.name?", aur tera naam "+prof.name:""}!`:`I'm ${aiName}${prof?.name?", and you're "+prof.name:""}!`,true,hi);
+return styleOff(hi?"Abhi offline hoon ya server busy hai, aur ye sawal cache/GK me nahi mila. Offline me math, 7-day weather, date/time, memories ya GK pooch sakta hai!":"I'm currently offline and didn't find that in my local cache. Offline, you can ask me math, 7-day weather, date/time, saved memories, or general knowledge!",false,hi);
+}
+
+function fastLocalReply(q,recalled=[]){
+const ql=q.toLowerCase().trim();
+if(tryMath(q))return offlineAnswer(q,recalled);
+if(/\b(time|samay|baje|date|tarikh|aaj ka din|today's date|current time)\b/i.test(ql)&&ql.length<60&&!/\b(history|born|when did|kab hua|exam|birthday|party)\b/i.test(ql))return offlineAnswer(q,recalled);
+if(wxCache?.daily&&(Date.now()-(wxCache.fetchedAt||0)<7200000)&&/\b(weather|mausam|barish|rain|temperature|temp|tapman|garmi|sardi|forecast)\b/i.test(ql))return offlineAnswer(q,recalled);
+if(recalled.length&&/\b(mere baare|kya yaad|what do you remember|who am i|what do you know about me)\b/i.test(ql))return offlineAnswer(q,recalled);
+return null;
+}
+
+function extractPollinationsText(raw){
+if(!raw)return"";
+const t=raw.trim();
+if(!t||t.startsWith("<!DOCTYPE")||t.startsWith("<html"))return"";
+try{
+const j=JSON.parse(t);
+const c=j?.choices?.[0]?.message?.content??j?.choices?.[0]?.text??j?.text??j?.content;
+return c?String(c).trim():"";
+}catch{return t}
+}
+
+async function streamFast(model,msgs,onChunk,outerCtrl){
+const ctrl=new AbortController(),onAbort=()=>ctrl.abort();
+if(outerCtrl){if(outerCtrl.signal.aborted)throw 1;outerCtrl.signal.addEventListener("abort",onAbort,{once:true})}
+let tm=setTimeout(()=>ctrl.abort(),4800);
+try{
+const res=await fetch("https://text.pollinations.ai/openai",{
+method:"POST",
+headers:{"Content-Type":"application/json","Accept":"text/event-stream, application/json"},
+body:JSON.stringify({model,messages:msgs,stream:true,max_tokens:320,temperature:0.7,seed:Math.random()*9999|0}),
+signal:ctrl.signal
+});
+clearTimeout(tm);
+if(!res.ok)throw 1;
+const ct=(res.headers.get("content-type")||"").toLowerCase();
+if(res.body&&(ct.includes("event-stream")||ct.includes("stream"))){
+const rdr=res.body.getReader(),dec=new TextDecoder();
+let buf="",acc="",gotAny=false;
+const bump=()=>{clearTimeout(tm);tm=setTimeout(()=>ctrl.abort(),6000)};
+bump();
+while(true){
+const{value,done}=await rdr.read();
+if(done)break;
+bump();
+buf+=dec.decode(value,{stream:true});
+const lines=buf.split("\n");buf=lines.pop()||"";
+for(const ln of lines){
+const s=ln.trim();
+if(!s||!s.startsWith("data:"))continue;
+const payload=s.slice(5).trim();
+if(payload==="[DONE]")continue;
+try{
+const d=JSON.parse(payload);
+const delta=d?.choices?.[0]?.delta?.content??d?.choices?.[0]?.text??d?.content??"";
+if(delta){acc+=delta;gotAny=true;onChunk?.(acc)}
+}catch{}
+}
+}
+clearTimeout(tm);
+if(gotAny&&acc.trim())return acc.trim();
+const left=extractPollinationsText(buf);
+if(left)return left;
+throw 1;
+}
+const raw=await res.text(),txt=extractPollinationsText(raw);
+if(!txt)throw 1;
+onChunk?.(txt);
+return txt;
+}finally{
+clearTimeout(tm);
+if(outerCtrl)outerCtrl.signal.removeEventListener("abort",onAbort);
+}
+}
+
+async function raceCandidates(cands,msgs,outerCtrl){
+if(!cands.length)throw 1;
+const ctrls=[];
+return new Promise((resolve,reject)=>{
+let settled=false,pending=cands.length;
+const abortAll=except=>ctrls.forEach(c=>{if(c!==except)try{c.abort()}catch{}});
+const onOuter=()=>{abortAll(null);if(!settled){settled=true;reject(1)}};
+if(outerCtrl){if(outerCtrl.signal.aborted){reject(1);return}outerCtrl.signal.addEventListener("abort",onOuter,{once:true})}
+cands.forEach(({url,model})=>{
+const ctrl=new AbortController();ctrls.push(ctrl);
+const tm=setTimeout(()=>ctrl.abort(),5500);
+fetch(url,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({model,messages:msgs,max_tokens:320,temperature:0.7,seed:Math.random()*9999|0}),
+signal:ctrl.signal
+}).then(async res=>{
+clearTimeout(tm);
+if(!res.ok)throw 1;
+const txt=extractPollinationsText(await res.text());
+if(!txt)throw 1;
+if(!settled){
+settled=true;
+if(outerCtrl)outerCtrl.signal.removeEventListener("abort",onOuter);
+abortAll(ctrl);
+resolve(txt);
+}
+}).catch(()=>{
+clearTimeout(tm);
+if(--pending===0&&!settled){
+if(outerCtrl)outerCtrl.signal.removeEventListener("abort",onOuter);
+reject(1);
+}
+});
+});
+});
+}
+
+async function askOnline(txt,recalled=[],onChunk,outerCtrl,onStatus){
+const msgs=[{role:"system",content:buildSystemPrompt(recalled)}].concat(history.filter(m=>!m.live).slice(-4).map(m=>({role:m.r==="u"?"user":"assistant",content:m.t})),[{role:"user",content:txt}]);
+const models=(cfg.models?.length?cfg.models:DEFAULTS.models).filter(Boolean);
+onStatus?.("Connecting to AI...");
+try{
+return await streamFast(models[0]||"openai-fast",msgs,onChunk,outerCtrl);
+}catch{
+if(outerCtrl?.signal?.aborted)throw 1;
+onStatus?.("Trying fastest backup route...");
+const cands=[];
+models.slice(0,3).forEach(m=>cands.push({url:"https://text.pollinations.ai/",model:m}));
+if(models[1])cands.push({url:"https://text.pollinations.ai/openai",model:models[1]});
+return await raceCandidates(cands,msgs,outerCtrl);
+}
+}
+
+function speak(txt){if(!cfg.voice.on||!("speechSynthesis"in window))return;try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt.replace(/[\u{1F300}-\u{1FAFF}]/gu,"").slice(0,500)),vs=window.speechSynthesis.getVoices(),hi=isHinglish(txt),pk=vs.find(v=>(hi?/hi[-_]IN/i:/en[-_]IN/i).test(v.lang))||vs.find(v=>/en[-_]IN|hi[-_]IN/i.test(v.lang))||vs[0];if(pk)u.voice=pk;u.lang=pk?pk.lang:cfg.voice.lang;u.pitch=Number(cfg.voice.pitch)||1;u.rate=Number(cfg.voice.rate)||1;window.speechSynthesis.speak(u)}catch{}}
+
+const STAR_SVG='<svg class="ico" viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>';
+function renderChat(){
+const el=$("chat");
+if(!history.length){
+const greet=prof?.name?`Hello ${esc(prof.name)}, how can I help?`:"Hello, how can I help?";
+el.innerHTML=`<div class="welcome"><h2>${greet}</h2><p>Ask anything in English or Hinglish. Your 7-day offline weather, IndexedDB memory, and knowledge pack are ready.</p><div class="chips"><button type="button" class="chip" data-q="What's today's weather?">Today's weather</button><button type="button" class="chip" data-q="Show my 7-day weather forecast">7-day forecast</button><button type="button" class="chip" data-q="25 * 18 + 120">25 * 18 + 120</button><button type="button" class="chip" data-q="Tell me an interesting GK fact about India">India GK fact</button></div></div>`;
+el.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>sendMsg(b.dataset.q));return;
+}
+el.innerHTML=history.map(m=>m.r==="u"
+?`<div class="msg u">${esc(m.t)}</div>`
+:`<div class="msg a"><div class="ai-av${m.live?' spin':''}" aria-hidden="true">${STAR_SVG}</div><div class="msg-body"><div class="msg-meta">${esc(prof?.aiName||"DostAI")} · ${esc(m.ts||"")}</div>${m.wait?`<div id="live-msg"><div class="typing-pill"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="live-st">${esc(m.t)}</span></div></div>`:`<div${m.live?' id="live-msg"':""}>${esc(m.t)}</div>`}</div></div>`).join("");
+el.scrollTop=el.scrollHeight;
+}
+
+function addMsg(r,t,persist=true,live=false,wait=false){
+const msg={r,t,ts:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})};
+if(live)msg.live=true;
+if(wait)msg.wait=true;
+history.push(msg);if(history.length>60)history=history.slice(-60);
+if(!live)saveJ(K.chat,history);
+if(persist)dbAdd("logs",msg);
+renderChat();
+return msg;
+}
+
+async function sendMsg(raw){
+const text=(raw??$("inp-msg").value).trim();if(!text)return;$("inp-msg").value="";
+if(text.toLowerCase()==="/dial"){openDial();return}
+const seq=++reqSeq;
+clearInterval(waitTimer);
+if(activeCtrl){try{activeCtrl.abort()}catch{}activeCtrl=null}
+history.forEach(m=>{if(m.live){delete m.live;if(m.wait){delete m.wait;m.t="Cancelled."}}});
+learnIdentityFromChat(text);
+const facts=extractFacts(text);
+const recalled=dbReady?recallMemoriesSync(text,8):await recallMemories(text,8);
+if(seq!==reqSeq)return;
+addMsg("u",text,true,false,false);
+const initSt=recalled.length?`Checking ${recalled.length} ${recalled.length===1?"memory":"memories"}...`:"Checking context...";
+const aiMsg=addMsg("a",initSt,false,true,true);
+saveFacts(facts,"auto").catch(()=>{});
+const setSt=s=>{if(seq!==reqSeq||!aiMsg.wait)return;aiMsg.t=s;const st=$("live-st");if(st)st.textContent=s};
+let reply="";
+const modHit=INTERNAL_MODS.concat(loadJ(K.mods,[])).find(m=>m?.trigger&&text.toLowerCase().includes(String(m.trigger).toLowerCase()));
+const localHit=modHit?.reply?modHit.reply:fastLocalReply(text,recalled);
+if(localHit)reply=localHit;
+else if(navigator.onLine){
+const ctrl=new AbortController();activeCtrl=ctrl;
+const stages=["Waiting for response...","Thinking deeply...","Almost ready..."];
+let si=0;
+waitTimer=setInterval(()=>{if(seq===reqSeq&&aiMsg.wait&&si<stages.length)setSt(stages[si++]);else clearInterval(waitTimer)},1500);
+try{
+reply=await askOnline(text,recalled,partial=>{
+if(seq!==reqSeq)return;
+clearInterval(waitTimer);
+aiMsg.wait=false;aiMsg.t=partial;
+const el=$("live-msg"),ch=$("chat");
+if(el){el.textContent=partial;if(ch)ch.scrollTop=ch.scrollHeight}
+},ctrl,setSt);
+qaCache.unshift({q:text,a:reply});if(qaCache.length>100)qaCache=qaCache.slice(0,100);saveJ(K.qa,qaCache);
+}catch{
+if(seq!==reqSeq)return;
+reply=offlineAnswer(text,recalled);
+}finally{clearInterval(waitTimer);if(activeCtrl===ctrl)activeCtrl=null}
+}else reply=offlineAnswer(text,recalled);
+if(seq!==reqSeq)return;
+clearInterval(waitTimer);
+delete aiMsg.live;delete aiMsg.wait;aiMsg.t=reply;aiMsg.ts=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+if(!history.includes(aiMsg)){history.push(aiMsg);if(history.length>60)history=history.slice(-60)}
+saveJ(K.chat,history);dbAdd("logs",{r:"a",t:reply,ts:aiMsg.ts});renderChat();speak(reply);
+}
+
+function updateStatus(){
+$("hdr-title").textContent=prof?.aiName||"DostAI";
+$("hdr-net").textContent="· "+(navigator.onLine?"Online":"Offline");
+$("lbl-voice").textContent=cfg.voice.on?"Voice On":"Voice Off";
+const city=wxCache?.resolvedName||prof?.city||"Bihar, India";
+$("ftr-cache").textContent=`7-Day Cache: ${wxCache?.daily?"Synced":"Pending"} (${city}) · ${memCache.length} Memories · ${qaCache.length} Q&As`;
+}
+
+/* Memory Manager UI */
+async function renderMemList(){
+memCache=await dbAll("memories");
+$("mem-cnt").textContent=memCache.length;
+const q=($("mem-q").value||"").toLowerCase().trim();
+const items=memCache.slice().reverse().filter(m=>!q||m.text.toLowerCase().includes(q));
+const el=$("mem-list");
+if(!items.length){el.innerHTML=`<div style="padding:16px;text-align:center;font-size:13px;color:var(--muted)">No saved memories yet. Chat naturally or add/import memories below.</div>`;return}
+el.innerHTML=items.map(m=>`<div class="mem-item"><div><div>${esc(m.text)}</div><div class="mem-sub">${esc(new Date(m.ts).toLocaleDateString("en-US"))} · ${esc(m.source||"auto")}</div></div><button type="button" class="btn-d btn-sm" data-del="${m.id}">Delete</button></div>`).join("");
+el.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{await dbDel("memories",Number(b.dataset.del));await renderMemList();updateStatus()});
+}
+function showMemSt(msg){const s=$("mem-st");s.textContent=msg;s.classList.remove("hidden")}
+$("btn-mem").onclick=()=>{clrConfirm=0;$("btn-mem-clr").textContent="Clear All";$("mem-st").classList.add("hidden");$("m-mem").classList.add("on");renderMemList()};
+$("btn-mem-x").onclick=()=>$("m-mem").classList.remove("on");
+$("mem-q").oninput=renderMemList;
+$("btn-mem-add").onclick=async()=>{const v=$("mem-add-in").value.trim();if(!v)return;const n=await saveFacts([v],"manual");$("mem-add-in").value="";await renderMemList();showMemSt(n?"Memory saved!":"Duplicate memory skipped.")};
+$("btn-mem-clr").onclick=async()=>{
+if(!clrConfirm){clrConfirm=1;$("btn-mem-clr").textContent="Confirm Clear?";return}
+clrConfirm=0;$("btn-mem-clr").textContent="Clear All";
+await dbClear("memories");memCache=[];await renderMemList();updateStatus();showMemSt("All memories cleared.");
+};
+async function importRaw(raw){
+const txt=String(raw||"").trim();if(!txt)return;
+let list=[];
+try{
+const j=JSON.parse(txt),arr=Array.isArray(j)?j:(Array.isArray(j?.memories)?j.memories:[]);
+for(const x of arr){if(typeof x==="string")list.push(x);else if(x?.text)list.push(x.text)}
+}catch{
+const ext=extractFacts(txt);
+const lines=txt.split(/\n+/).map(s=>s.replace(/^[-*•\d.)\s]+/,"").replace(/^(user|me|human):\s*/i,"").trim()).filter(s=>s.length>=10&&s.length<=240&&!/^(assistant|ai|bot|chatgpt|gemini):/i.test(s));
+list=ext.length?Array.from(new Set(ext.concat(lines))):lines;
+}
+const added=await saveFacts(list,"import");
+await renderMemList();
+showMemSt(`Imported ${added} new memories (Total: ${memCache.length}).`);
+}
+$("btn-mem-imp").onclick=async()=>{await importRaw($("mem-imp").value);$("mem-imp").value=""};
+$("mem-file").onchange=e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>importRaw(r.result);r.readAsText(f);e.target.value=""};
+function dlText(name,mime,txt){if(window.AndroidBridge?.shareFile){window.AndroidBridge.shareFile(name,txt);return}const b=new Blob([txt],{type:mime}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+$("btn-mem-exp").onclick=async()=>{
+memCache=await dbAll("memories");
+const data={exportedAt:new Date().toISOString(),profile:prof,memoryCount:memCache.length,memories:memCache};
+dlText("dostai-memories-backup.json","application/json",JSON.stringify(data,null,2));
+showMemSt(`Exported ${memCache.length} memories.`);
+};
+
+function openProf(){
+$("m-prof").classList.add("on");
+$("p-name").value=prof.name||"";$("p-ai").value=prof.aiName||"DostAI";$("p-age").value=prof.age||"";
+$("p-tone").value=prof.tone||"Auto (Age & Language Mirroring)";$("p-city").value=prof.city||"Bihar, India";$("p-extra").value=prof.extra||"";
+}
+$("f-prof").onsubmit=e=>{
+e.preventDefault();let extra=$("p-extra").value.trim();const hasDial=extra.includes("#DIAL#");
+if(hasDial)extra=extra.replace(/#DIAL#/g,"").trim();
+prof={name:$("p-name").value.trim(),aiName:$("p-ai").value.trim()||"DostAI",age:$("p-age").value?Number($("p-age").value):null,tone:$("p-tone").value,city:$("p-city").value.trim()||"Bihar, India",extra};
+saveJ(K.prof,prof);$("m-prof").classList.remove("on");updateStatus();renderChat();syncWeather();
+if(hasDial)openDial();
+};
+$("btn-prof").onclick=openProf;$("btn-prof-x").onclick=$("btn-prof-cancel").onclick=()=>$("m-prof").classList.remove("on");
+
+$("btn-mic").onclick=()=>{
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){addMsg("a","Voice input is not supported in this browser. Please type your message.");return}
+if(listening&&recog){recog.stop();return}
+try{
+recog=new SR();recog.lang=cfg.voice.lang||"en-IN";recog.interimResults=false;listening=true;
+$("btn-mic").classList.add("rec");
+recog.onresult=e=>{const t=e.results?.[0]?.[0]?.transcript;if(t)sendMsg(t)};
+recog.onerror=recog.onend=()=>{listening=false;$("btn-mic").classList.remove("rec")};
+recog.start();
+}catch{listening=false}
+};
+
+$("btn-voice").onclick=()=>{$("v-on").checked=!!cfg.voice.on;$("v-lang").value=cfg.voice.lang||"en-IN";$("v-pitch").value=cfg.voice.pitch;$("v-pitch-val").textContent=cfg.voice.pitch;$("v-rate").value=cfg.voice.rate;$("v-rate-val").textContent=cfg.voice.rate;$("m-voice").classList.add("on")};
+$("v-pitch").oninput=()=>$("v-pitch-val").textContent=$("v-pitch").value;$("v-rate").oninput=()=>$("v-rate-val").textContent=$("v-rate").value;
+$("btn-v-stop").onclick=()=>{if("speechSynthesis"in window)window.speechSynthesis.cancel()};
+$("btn-v-test").onclick=()=>{cfg.voice={on:true,lang:$("v-lang").value,pitch:Number($("v-pitch").value),rate:Number($("v-rate").value)};speak(`Hello ${prof?.name||"there"}! How does my voice sound?`)};
+$("btn-v-save").onclick=$("btn-v-x").onclick=()=>{cfg.voice={on:$("v-on").checked,lang:$("v-lang").value,pitch:Number($("v-pitch").value),rate:Number($("v-rate").value)};saveJ(K.cfg,cfg);updateStatus();$("m-voice").classList.remove("on")};
+
+$("btn-fb").onclick=()=>{$("fb-status").classList.add("hidden");$("m-fb").classList.add("on")};$("btn-fb-x").onclick=$("btn-fb-cancel").onclick=()=>$("m-fb").classList.remove("on");
+$("f-fb").onsubmit=async e=>{
+e.preventDefault();const msg=$("fb-msg").value.trim();if(!msg)return;
+const p=prof||{name:"Guest",age:"N/A",tone:"Auto"},st=$("fb-status");
+st.classList.remove("hidden");st.textContent="Sending feedback...";
+const mailto=`mailto:${DEFAULTS.feedbackEmail}?subject=${encodeURIComponent("DostAI Feedback ("+DEFAULTS.version+")")}&body=${encodeURIComponent(`Name: ${p.name||"Guest"}\nAge: ${p.age||"N/A"}\nTone: ${p.tone}\nVersion: ${DEFAULTS.version}\n\n${msg}`)}`;
+if(!navigator.onLine){st.innerHTML=`Offline mode: <a href="${mailto}">Send via Email app</a>`;return}
+try{
+const r=await fetch(`https://formsubmit.co/ajax/${DEFAULTS.feedbackEmail}`,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({name:p.name||"Guest",age:p.age||"N/A",tone:p.tone,appVersion:DEFAULTS.version,message:msg,_subject:"DostAI Feedback"})});
+if(r.ok){st.textContent="Thank you! Your feedback has been sent.";$("fb-msg").value=""}else throw 1;
+}catch{st.innerHTML=`Could not send directly. <a href="${mailto}">Send via Email (${DEFAULTS.feedbackEmail})</a>`}
+};
+
+function openDial(){dialStr="";$("dial-scr").textContent="_";$("m-dial").classList.add("on")}
+$("btn-ver").onclick=openDial;$("btn-dial-x").onclick=()=>$("m-dial").classList.remove("on");
+$("btn-dial-clr").onclick=()=>{beep("*");dialStr="";$("dial-scr").textContent="_"};
+$("dial-pad").onclick=e=>{const k=e.target?.dataset?.k;if(!k)return;beep(k);if(dialStr.length<16)dialStr+=k;$("dial-scr").textContent=dialStr||"_"};
+$("btn-dial-call").onclick=()=>{beep("#");if(dialStr==="*#7777#"){$("m-dial").classList.remove("on");openDev()}else if(dialStr==="****"){$("m-dial").classList.remove("on");triggerEgg()}else{$("dial-scr").textContent="INVALID CODE";dialStr=""}};
+
+function triggerEgg(){
+const pick=eggCycle%3;eggCycle++;
+if(pick===0){eggMode=1;$("egg-label").textContent="Minecraft Villager Mode Active";$("egg-bar").classList.add("on");addMsg("a","Hrmmm... Minecraft Villager Mode activated! 5 Emeralds please, and ask me anything!")}
+else if(pick===1){
+const ov=$("alien-ov"),cv=$("alien-cv"),ctx=cv.getContext("2d");ov.classList.add("on");cv.width=innerWidth;cv.height=innerHeight;const drops=Array(Math.floor(cv.width/16)).fill(1);
+(function draw(){ctx.fillStyle="rgba(0,0,0,0.08)";ctx.fillRect(0,0,cv.width,cv.height);ctx.fillStyle="#00ff41";ctx.font="14px monospace";for(let i=0;i<drops.length;i++){ctx.fillText(String.fromCharCode(0x30A0+Math.random()*96|0),i*16,drops[i]*16);if(drops[i]*16>cv.height&&Math.random()>.97)drops[i]=0;drops[i]++}alienRaf=requestAnimationFrame(draw)})();
+}else{eggMode=2;$("egg-label").textContent="Ultra-Dramatic Bollywood Mode Active";$("egg-bar").classList.add("on");addMsg("a","My friend... today I have logic, offline cache, and our unbreakable bond! Ask away!")}
+}
+$("btn-egg-off").onclick=()=>{eggMode=0;$("egg-bar").classList.remove("on")};
+$("btn-alien-exit").onclick=()=>{cancelAnimationFrame(alienRaf);$("alien-ov").classList.remove("on")};
+
+function openDev(){$("dev-prompt").value=cfg.systemPrompt||DEFAULTS.systemPrompt;$("dev-models").value=(cfg.models||DEFAULTS.models).join(", ");$("dev-pitch").value=cfg.voice.pitch;$("dev-speed").value=cfg.voice.rate;$("dev-css").value=cfg.customCss||"";$("dev-mods").value=JSON.stringify(loadJ(K.mods,INTERNAL_MODS),null,2);$("dev-gk").value=JSON.stringify(cfg.customGk||[],null,2);$("dev-st").classList.add("hidden");$("m-dev").classList.add("on")}
+$("btn-dev-x").onclick=()=>$("m-dev").classList.remove("on");
+function applyDev(){cfg.systemPrompt=$("dev-prompt").value;cfg.models=$("dev-models").value.split(",").map(s=>s.trim()).filter(Boolean);if(!cfg.models.length)cfg.models=DEFAULTS.models;cfg.voice.pitch=Number($("dev-pitch").value)||1;cfg.voice.rate=Number($("dev-speed").value)||1;cfg.customCss=$("dev-css").value;let err="";try{const m=JSON.parse($("dev-mods").value||"[]");if(Array.isArray(m))saveJ(K.mods,m)}catch{err+="Invalid Mods JSON. "}try{const g=JSON.parse($("dev-gk").value||"[]");if(Array.isArray(g))cfg.customGk=g}catch{err+="Invalid GK JSON."}saveJ(K.cfg,cfg);applyCss();updateStatus();if(err){$("dev-st").textContent=err;$("dev-st").classList.remove("hidden");return false}return true}
+$("btn-dev-apply").onclick=()=>{if(applyDev())$("m-dev").classList.remove("on")};
+$("btn-dev-reset").onclick=()=>{localStorage.removeItem(K.cfg);localStorage.removeItem(K.mods);cfg=JSON.parse(JSON.stringify(DEFAULTS));applyCss();updateStatus();openDev()};
+$("btn-dev-export").onclick=()=>{if(!applyDev())return;const doc=document.documentElement.cloneNode(true);doc.querySelectorAll('script[src*="/@vite"],script[src*="vite"],link[href*="/@vite"]').forEach(n=>n.remove());doc.querySelectorAll(".modal.on,.egg-bar.on,.alien.on").forEach(n=>n.classList.remove("on"));const ch=doc.querySelector("#chat");if(ch)ch.innerHTML="";const cs=doc.querySelector("#custom-css");if(cs)cs.textContent=cfg.customCss||"";const nd={version:DEFAULTS.version,feedbackEmail:DEFAULTS.feedbackEmail,systemPrompt:cfg.systemPrompt,models:cfg.models,customCss:cfg.customCss,voice:cfg.voice,customGk:cfg.customGk||[]};const sc=doc.querySelector("#app-script");if(sc)sc.textContent=sc.textContent.replace(/\/\*MODS_S\*\/[\s\S]*?\/\*MODS_E\*\//,`/*MODS_S*/const INTERNAL_MODS = ${JSON.stringify(loadJ(K.mods,INTERNAL_MODS))};/*MODS_E*/`).replace(/\/\*CFG_S\*\/[\s\S]*?\/\*CFG_E\*\//,`/*CFG_S*/const DEFAULTS=${JSON.stringify(nd)};/*CFG_E*/`);dlText("dostai-companion.html","text/html;charset=utf-8","<!doctype html>\n"+doc.outerHTML)};
+
+$("btn-send").onclick=()=>sendMsg();$("inp-msg").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();sendMsg()}};
+window.addEventListener("online",()=>{updateStatus();syncWeather()});window.addEventListener("offline",updateStatus);
+applyTheme();applyCss();initDB();syncWeather();
+})();
+</script>
+</body>
+</html>

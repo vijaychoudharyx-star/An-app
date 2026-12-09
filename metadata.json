@@ -1,0 +1,6 @@
+{
+  "name": "DostAI — Retro Voice Companion",
+  "description": "Ultra-lightweight personalized Hinglish AI voice companion with 7-day offline weather & GK cache, free email feedback, and hidden dial-pad studio.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
