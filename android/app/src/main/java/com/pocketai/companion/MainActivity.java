@@ -10,6 +10,7 @@ import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.speech.RecognizerIntent;
 import android.speech.tts.TextToSpeech;
@@ -31,6 +32,10 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.webkit.WebViewAssetLoader;
 
@@ -43,6 +48,7 @@ import java.util.ArrayList;
 import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
+    private static final String APP_ORIGIN = "https://appassets.androidplatform.net";
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
     private PermissionRequest pendingAudioReq;
@@ -71,9 +77,13 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
             final String finalText = spoken;
-            runOnUiThread(() -> webView.evaluateJavascript(
-                "window.__onNativeVoice && window.__onNativeVoice(" + JSONObject.quote(finalText) + ")", null
-            ));
+            runOnUiThread(() -> {
+                if (webView != null) {
+                    webView.evaluateJavascript(
+                        "window.__onNativeVoice && window.__onNativeVoice(" + JSONObject.quote(finalText) + ")", null
+                    );
+                }
+            });
         });
 
     private final ActivityResultLauncher<Intent> fileChooserLauncher =
@@ -91,6 +101,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
 
         tts = new TextToSpeech(this, status -> {
             ttsReady = (status == TextToSpeech.SUCCESS);
@@ -100,6 +111,11 @@ public class MainActivity extends AppCompatActivity {
         });
 
         webView = new WebView(this);
+        ViewCompat.setOnApplyWindowInsetsListener(webView, (v, insets) -> {
+            Insets sys = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
+            v.setPadding(sys.left, sys.top, sys.right, sys.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
         setContentView(webView);
 
         WebSettings settings = webView.getSettings();
@@ -107,10 +123,11 @@ public class MainActivity extends AppCompatActivity {
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
-        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setAllowFileAccess(false);
-        settings.setAllowContentAccess(true);
+        settings.setAllowContentAccess(false);
+        settings.setGeolocationEnabled(false);
 
         final WebViewAssetLoader assetLoader = new WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
@@ -127,13 +144,16 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
-                String host = uri.getHost();
-                if ("appassets.androidplatform.net".equalsIgnoreCase(host)) {
+                String scheme = uri.getScheme() != null ? uri.getScheme().toLowerCase(Locale.ROOT) : "";
+                String host = uri.getHost() != null ? uri.getHost().toLowerCase(Locale.ROOT) : "";
+                if ("https".equals(scheme) && "appassets.androidplatform.net".equals(host)) {
                     return false;
                 }
-                try {
-                    startActivity(new Intent(Intent.ACTION_VIEW, uri));
-                } catch (Exception ignored) {}
+                if ("https".equals(scheme) || "http".equals(scheme) || "mailto".equals(scheme) || "tel".equals(scheme)) {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, uri));
+                    } catch (Exception ignored) {}
+                }
                 return true;
             }
         });
@@ -141,6 +161,11 @@ public class MainActivity extends AppCompatActivity {
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
             public void onPermissionRequest(@NonNull final PermissionRequest request) {
+                Uri origin = request.getOrigin();
+                if (origin == null || !APP_ORIGIN.equalsIgnoreCase(origin.toString().replaceAll("/$", ""))) {
+                    request.deny();
+                    return;
+                }
                 runOnUiThread(() -> {
                     if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.RECORD_AUDIO)
                         == PackageManager.PERMISSION_GRANTED) {
@@ -171,6 +196,7 @@ public class MainActivity extends AppCompatActivity {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
+                if (webView == null) return;
                 webView.evaluateJavascript("window.__onBackPress ? window.__onBackPress() : false", res -> {
                     if ("true".equals(res)) return;
                     if (webView.canGoBack()) {
@@ -183,7 +209,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        webView.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+        webView.loadUrl(APP_ORIGIN + "/assets/index.html");
     }
 
     @Override
@@ -191,9 +217,11 @@ public class MainActivity extends AppCompatActivity {
         if (tts != null) {
             tts.stop();
             tts.shutdown();
+            tts = null;
         }
         if (webView != null) {
             webView.destroy();
+            webView = null;
         }
         super.onDestroy();
     }
@@ -223,7 +251,9 @@ public class MainActivity extends AppCompatActivity {
                     intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak to Pocket AI...");
                     voiceLauncher.launch(intent);
                 } catch (Exception e) {
-                    webView.evaluateJavascript("window.__onNativeVoice && window.__onNativeVoice('', 'unavailable')", null);
+                    if (webView != null) {
+                        webView.evaluateJavascript("window.__onNativeVoice && window.__onNativeVoice('', 'unavailable')", null);
+                    }
                 }
             });
         }
@@ -233,7 +263,7 @@ public class MainActivity extends AppCompatActivity {
             if (!ttsReady || tts == null || text == null || text.trim().isEmpty()) return;
             runOnUiThread(() -> {
                 try {
-                    Locale loc = (lang != null && lang.toLowerCase().startsWith("hi"))
+                    Locale loc = (lang != null && lang.toLowerCase(Locale.ROOT).startsWith("hi"))
                         ? new Locale("hi", "IN")
                         : new Locale("en", "IN");
                     tts.setLanguage(loc);
@@ -253,14 +283,18 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
+        @SuppressWarnings("deprecation")
         @JavascriptInterface
         public void setDark(boolean isDark) {
             runOnUiThread(() -> {
                 try {
                     Window w = getWindow();
                     int color = Color.parseColor(isDark ? "#131314" : "#FFFFFF");
-                    w.setStatusBarColor(color);
-                    w.setNavigationBarColor(color);
+                    w.getDecorView().setBackgroundColor(color);
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+                        w.setStatusBarColor(color);
+                        w.setNavigationBarColor(color);
+                    }
                     WindowInsetsControllerCompat ctrl = new WindowInsetsControllerCompat(w, w.getDecorView());
                     ctrl.setAppearanceLightStatusBars(!isDark);
                     ctrl.setAppearanceLightNavigationBars(!isDark);
@@ -276,8 +310,9 @@ public class MainActivity extends AppCompatActivity {
                         ? filename.replaceAll("[^a-zA-Z0-9._-]", "_")
                         : "pocketai-export.txt";
                     File dir = new File(getCacheDir(), "exports");
-                    if (!dir.exists()) dir.mkdirs();
+                    if (!dir.exists() && !dir.mkdirs()) return;
                     File out = new File(dir, safeName);
+                    if (!out.getCanonicalPath().startsWith(dir.getCanonicalPath() + File.separator)) return;
                     try (FileOutputStream fos = new FileOutputStream(out)) {
                         fos.write((content != null ? content : "").getBytes(StandardCharsets.UTF_8));
                     }

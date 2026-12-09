@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFFFFF" id="meta-theme">
 <title>Pocket AI — Personal Voice Companion</title>
 <meta name="description" content="Pocket AI: personalized online & offline voice companion with IndexedDB deep memory, 7-day weather & GK cache, free email feedback, and hidden dial-pad studio.">
 <meta property="og:title" content="Pocket AI — Personal Voice Companion">
@@ -35,7 +36,7 @@
   <main class="chat" id="chat" aria-live="polite"></main>
   <footer class="dock">
     <div class="pill-bar">
-      <input type="text" id="inp-msg" placeholder="Ask Pocket AI anything..." autocomplete="off">
+      <input type="text" id="inp-msg" placeholder="Ask Pocket AI anything..." aria-label="Ask Pocket AI anything" autocomplete="off">
       <button type="button" class="mic-btn" id="btn-mic" title="Voice Input" aria-label="Voice Input"><svg class="ico" viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button>
       <button type="button" class="send-btn" id="btn-send" title="Send" aria-label="Send"><svg class="ico" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
     </div>
@@ -43,9 +44,9 @@
   </footer>
 </div>
 
-<div class="modal" id="m-prof" role="dialog" aria-modal="true">
+<div class="modal" id="m-prof" role="dialog" aria-modal="true" aria-labelledby="t-prof">
   <div class="box">
-    <div class="box-hdr"><h2>Profile &amp; Preferences</h2><button type="button" class="icon-btn" id="btn-prof-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
+    <div class="box-hdr"><h2 id="t-prof">Profile &amp; Preferences</h2><button type="button" class="icon-btn" id="btn-prof-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
     <form id="f-prof">
       <div class="fld"><label for="p-name">Your Name</label><input id="p-name" maxlength="40" placeholder="Optional — I can also learn this in chat"></div>
       <div class="fld"><label for="p-ai">Companion Name</label><input id="p-ai" required maxlength="30" value="Pocket AI"></div>
@@ -58,12 +59,12 @@
   </div>
 </div>
 
-<div class="modal" id="m-mem" role="dialog" aria-modal="true">
+<div class="modal" id="m-mem" role="dialog" aria-modal="true" aria-labelledby="t-mem">
   <div class="box box-lg">
-    <div class="box-hdr"><h2>Memory Bank (<span id="mem-cnt">0</span>)</h2><button type="button" class="icon-btn" id="btn-mem-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
+    <div class="box-hdr"><h2 id="t-mem">Memory Bank (<span id="mem-cnt">0</span>)</h2><button type="button" class="icon-btn" id="btn-mem-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
     <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap">
-      <input id="mem-q" placeholder="Search memories..." style="flex:1;min-width:140px">
-      <input id="mem-add-in" placeholder="Add a personal fact..." style="flex:1;min-width:140px">
+      <input id="mem-q" placeholder="Search memories..." aria-label="Search memories" style="flex:1;min-width:140px">
+      <input id="mem-add-in" placeholder="Add a personal fact..." aria-label="Add a personal fact" style="flex:1;min-width:140px">
       <button type="button" class="btn-p btn-sm" id="btn-mem-add">Add</button>
     </div>
     <div class="mem-list" id="mem-list"></div>
@@ -83,9 +84,9 @@
   </div>
 </div>
 
-<div class="modal" id="m-voice" role="dialog" aria-modal="true">
+<div class="modal" id="m-voice" role="dialog" aria-modal="true" aria-labelledby="t-voice">
   <div class="box">
-    <div class="box-hdr"><h2>Voice &amp; Microphone</h2><button type="button" class="icon-btn" id="btn-v-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
+    <div class="box-hdr"><h2 id="t-voice">Voice &amp; Microphone</h2><button type="button" class="icon-btn" id="btn-v-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
     <div class="fld"><label style="display:flex;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" id="v-on" style="width:auto;min-height:0"> Voice Replies Enabled</label></div>
     <div class="fld"><label for="v-lang">Microphone Language</label><select id="v-lang"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi / Hinglish (India)</option></select></div>
     <div class="fld"><label for="v-pitch">Voice Pitch: <span id="v-pitch-val">1.0</span></label><input type="range" id="v-pitch" min="0.6" max="1.6" step="0.1" value="1.0"></div>
@@ -94,9 +95,9 @@
   </div>
 </div>
 
-<div class="modal" id="m-fb" role="dialog" aria-modal="true">
+<div class="modal" id="m-fb" role="dialog" aria-modal="true" aria-labelledby="t-fb">
   <div class="box">
-    <div class="box-hdr"><h2>Send Feedback</h2><button type="button" class="icon-btn" id="btn-fb-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
+    <div class="box-hdr"><h2 id="t-fb">Send Feedback</h2><button type="button" class="icon-btn" id="btn-fb-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
     <form id="f-fb">
       <div class="fld"><label for="fb-msg">Share your feedback, bug report, or suggestion:</label><textarea id="fb-msg" required maxlength="1000" placeholder="Write your message here..."></textarea></div>
       <div id="fb-status" class="note hidden"></div>
@@ -105,18 +106,18 @@
   </div>
 </div>
 
-<div class="modal" id="m-dial" role="dialog" aria-modal="true">
+<div class="modal" id="m-dial" role="dialog" aria-modal="true" aria-labelledby="t-dial">
   <div class="box" style="max-width:340px">
-    <div class="box-hdr"><h2>Dial Pad</h2><button type="button" class="icon-btn" id="btn-dial-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
+    <div class="box-hdr"><h2 id="t-dial">Dial Pad</h2><button type="button" class="icon-btn" id="btn-dial-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
     <div class="dial-scr" id="dial-scr">_</div>
     <div class="dial-pad" id="dial-pad"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="*">*</button><button type="button" data-k="0">0</button><button type="button" data-k="#">#</button></div>
     <div class="row-acts" style="justify-content:space-between"><button type="button" id="btn-dial-clr">Clear</button><button type="button" class="btn-p" id="btn-dial-call">Call / Enter</button></div>
   </div>
 </div>
 
-<div class="modal" id="m-dev" role="dialog" aria-modal="true">
+<div class="modal" id="m-dev" role="dialog" aria-modal="true" aria-labelledby="t-dev">
   <div class="box box-lg">
-    <div class="box-hdr"><h2>Developer Mode Studio</h2><button type="button" class="icon-btn" id="btn-dev-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
+    <div class="box-hdr"><h2 id="t-dev">Developer Mode Studio</h2><button type="button" class="icon-btn" id="btn-dev-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
     <div class="fld"><label for="dev-prompt">Base System Prompt</label><textarea id="dev-prompt" class="mono"></textarea></div>
     <div class="fld"><label for="dev-models">AI Models (comma-separated)</label><input id="dev-models" class="mono"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="fld"><label for="dev-pitch">Voice Pitch</label><input id="dev-pitch" type="number" step="0.1" min="0.5" max="2"></div><div class="fld"><label for="dev-speed">Voice Speed</label><input id="dev-speed" type="number" step="0.1" min="0.5" max="2"></div></div>
@@ -198,7 +199,7 @@ const BASE_GK=[
 const K={prof:"dost_prof",cfg:"dost_cfg",wx:"dost_wx",qa:"dost_qa",chat:"dost_chat",mods:"dost_mods",dark:"dost_dark"};
 const STOP=new Set(["hai","hain","tha","thi","the","kya","kaun","kab","kaha","kaise","kyu","kyun","mera","meri","mere","tera","teri","tere","mujhe","mujhko","main","hum","tum","aap","aur","par","bhi","nahi","nhi","ek","ko","ka","ki","ke","me","mein","se","pe","ya","toh","is","am","are","was","were","the","and","for","with","that","this","you","your","what","when","where","who","how","why","my","me","do","does","did","can","will","about","remember","pata","batao","bata"]);
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const loadJ=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}};
 const saveJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 
@@ -208,13 +209,14 @@ cfg.voice=Object.assign({},DEFAULTS.voice,cfg.voice||{});
 let prof=loadJ(K.prof,null)||{name:"",aiName:"Pocket AI",age:null,tone:"Auto (Age & Language Mirroring)",city:"Bihar, India",extra:""};
 if(!prof.aiName||prof.aiName==="DostAI"){prof.aiName="Pocket AI";saveJ(K.prof,prof)}
 let qaCache=loadJ(K.qa,[]),history=loadJ(K.chat,[]),wxCache=loadJ(K.wx,null);
-let eggMode=0,eggCycle=0,dialStr="",recog=null,listening=false,audioCtx=null,alienRaf=0,memCache=[],dbReady=false,clrConfirm=0,activeCtrl=null,reqSeq=0,waitTimer=0;
+let eggMode=0,eggCycle=0,dialStr="",recog=null,listening=false,audioCtx=null,alienRaf=0,memCache=[],dbReady=false,clrConfirm=0,activeCtrl=null,reqSeq=0,waitTimer=0,tmpMemId=-1,nativeVoiceTm=0;
 let dark=localStorage.getItem(K.dark)==="1";
 const isNetOnline=()=>typeof window.AndroidBridge?.isOnline==="function"?!!window.AndroidBridge.isOnline():navigator.onLine;
 
 /* Theme Toggle */
 function applyTheme(){
 document.documentElement.classList.toggle("dark",dark);
+$("meta-theme")?.setAttribute("content",dark?"#131314":"#FFFFFF");
 $("ico-dark").innerHTML=dark
 ?'<path d="M12 7a5 5 0 1 0 5 5 5 5 0 0 0-5-5zm0-5v3h0V2zm0 17v3h0v-3zM2 12h3H2zm17 0h3h-3zM4.22 4.22l2.12 2.12-2.12-2.12zm13.44 13.44l2.12 2.12-2.12-2.12zm2.12-13.44l-2.12 2.12 2.12-2.12zM6.34 17.66l-2.12 2.12 2.12-2.12z"/>'
 :'<path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>';
@@ -271,7 +273,7 @@ if(changed){saveJ(K.prof,prof);updateStatus()}
 
 async function saveFacts(facts,source="auto"){
 if(!facts.length)return 0;
-if(!memCache.length)memCache=await dbAll("memories");
+if(!dbReady&&!memCache.length){memCache=await dbAll("memories");dbReady=true}
 let added=0;
 for(const f of facts){
 const ft=tok(f),fn=f.toLowerCase();
@@ -279,7 +281,7 @@ const dup=memCache.some(m=>{if(m.text.toLowerCase()===fn)return true;const mt=to
 if(dup)continue;
 const entry={text:f,tags:ft.slice(0,10),source,ts:Date.now()};
 const id=await dbAdd("memories",entry);
-if(id!==null){entry.id=id;memCache.push(entry);added++}
+entry.id=id!==null?id:tmpMemId--;memCache.push(entry);added++;
 }
 if(added)updateStatus();
 return added;
@@ -306,8 +308,10 @@ return recallMemoriesSync(query,limit);
 async function initDB(){
 memCache=await dbAll("memories");dbReady=true;
 const logs=await dbAll("logs");
-if(logs.length)history=logs.slice(-60).map(m=>{const c=Object.assign({},m);delete c.live;delete c.wait;return c});
-else if(history.length)for(const m of history)await dbAdd("logs",m);
+if(logs.length){
+history=logs.slice(-60).map(m=>{const c=Object.assign({},m);delete c.live;delete c.wait;return c});
+if(logs.length>120){for(const old of logs.slice(0,logs.length-60))dbDel("logs",old.id)}
+}else if(history.length)for(const m of history)await dbAdd("logs",m);
 updateStatus();renderChat();
 }
 
@@ -372,7 +376,7 @@ const pu=()=>eat("-")?-pu():(eat("+"),pa());
 const pa=()=>{if(eat("(")){const v=pe();if(!eat(")"))throw 1;return v}const mn=s.slice(i).match(/^(\d+(\.\d+)?)/);if(mn){i+=mn[0].length;return parseFloat(mn[0])}const mi=s.slice(i).match(/^(sqrt|abs|sin|cos|tan|log|pi|e)/i);if(mi){const id=mi[0].toLowerCase();i+=id.length;if(id==="pi")return Math.PI;if(id==="e")return Math.E;if(!eat("("))throw 1;const a=pe();if(!eat(")"))throw 1;return({sqrt:Math.sqrt,abs:Math.abs,sin:Math.sin,cos:Math.cos,tan:Math.tan,log:Math.log10})[id](a)}throw 1};
 const r=pe();if(i!==s.length||!Number.isFinite(r))throw 1;return Number.isInteger(r)?r:Number(r.toFixed(6));
 }
-function tryMath(q){const c=q.toLowerCase().replace(/kitna hota hai|kitna hoga|calculate|solve|equals|what is|\?/g,"").trim();if(!/^[\d\s+\-*/%^().a-zπ×÷]+$/i.test(c)||!/\d/.test(c)||!/[+\-*/%^]|sqrt|sin|cos|tan|log|abs/i.test(c))return null;try{return{expr:c,val:evalMath(c)}}catch{return null}}
+function tryMath(q){const c=q.toLowerCase().replace(/kitna hota hai|kitna hoga|calculate|solve|equals|what is|\?/g,"").trim();if(!c||/^\d{1,4}[-/]\d{1,2}[-/]\d{1,4}$/.test(c))return null;if(!/^[\d\s+\-*/%^().a-zπ×÷]+$/i.test(c)||!/\d/.test(c)||!/[+\-*/%^]|sqrt|sin|cos|tan|log|abs/i.test(c))return null;try{return{expr:c,val:evalMath(c)}}catch{return null}}
 
 function styleOff(core,easy,hi){
 const name=prof?.name||"",age=prof?.age?Number(prof.age):null,tone=prof?.tone||"";
@@ -395,7 +399,7 @@ if(/\b(time|samay|baje|date|tarikh|aaj ka din|day|today's date|current time)\b/i
 const n=new Date(),t=n.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}),d=n.toLocaleDateString("en-IN",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
 return styleOff(hi?`Abhi ${t} ho raha hai aur aaj ${d} hai.`:`It is ${t} right now, and today is ${d}.`,true,hi);
 }
-if(/\b(weather|mausam|barish|rain|temp|temperature|tapman|garmi|sardi|forecast|kal|parso|tomorrow|hafta|week|7\s*day)\b/i.test(ql)){
+if(/\b(weather|mausam|barish|rain|temp|temperature|tapman|garmi|sardi|forecast|dhoop|thandi|humidity)\b/i.test(ql)){
 if(!wxCache?.daily)return styleOff(hi?`${city} ka weather cache abhi save nahi hai. Ek baar online open karo, 7 din ka backup save ho jayega.`:`Weather cache for ${city} isn't synced yet. Connect online once to save the 7-day forecast.`,false,hi);
 const d=wxCache.daily,loc=wxCache.resolvedName||wxCache.city;
 if(/week|hafta|7\s*day|poora/i.test(ql))return styleOff(`${loc} 7-Day Forecast:\n`+d.time.map((dt,i)=>`${dt}: ${d.temperature_2m_min[i]}°–${d.temperature_2m_max[i]}°C, ${wmoText(d.weathercode[i],hi)} (${d.precipitation_probability_max[i]}% rain)`).join("\n"),false,hi);
@@ -537,8 +541,8 @@ if(t2){onChunk?.(t2);return t2}
 }catch{if(outerCtrl?.signal?.aborted)throw 1}
 onStatus?.("Trying direct online route...");
 try{
-const shortSys=`You are ${prof?.aiName||"Pocket AI"}. Mirror user language (${isHinglish(txt)?"casual Hinglish":"casual English"}). User:${prof?.name||"friend"}.`;
-const r3=await fetchWithTimeout(`https://text.pollinations.ai/${encodeURIComponent(txt)}?model=openai&system=${encodeURIComponent(shortSys)}`,{},6500,outerCtrl);
+const qTxt=txt.slice(0,500),shortSys=`You are ${prof?.aiName||"Pocket AI"}. Mirror user language (${isHinglish(txt)?"casual Hinglish":"casual English"}). User:${prof?.name||"friend"}.`.slice(0,220);
+const r3=await fetchWithTimeout(`https://text.pollinations.ai/${encodeURIComponent(qTxt)}?model=openai&system=${encodeURIComponent(shortSys)}`,{},6500,outerCtrl);
 if(r3.ok){
 const t3=extractPollinationsText(await r3.text());
 if(t3){onChunk?.(t3);return t3}
@@ -548,6 +552,11 @@ onStatus?.("Searching live web knowledge...");
 const wiki=await searchLiveWiki(txt,outerCtrl);
 if(wiki){onChunk?.(wiki);return wiki}
 throw 1;
+}
+
+function stopSpeak(){
+if("speechSynthesis"in window)try{window.speechSynthesis.cancel()}catch{}
+window.AndroidBridge?.stopSpeak?.();
 }
 
 function speak(txt){
@@ -583,23 +592,24 @@ el.querySelectorAll("[data-cp]").forEach(b=>b.onclick=async()=>{const txt=histor
 el.scrollTop=el.scrollHeight;
 }
 
-function addMsg(r,t,persist=true,live=false,wait=false){
+function pushMsg(r,t,persist=true,live=false,wait=false,draw=true){
 const msg={r,t,ts:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})};
 if(live)msg.live=true;
 if(wait)msg.wait=true;
 history.push(msg);if(history.length>60)history=history.slice(-60);
 if(!live)saveJ(K.chat,history);
-if(persist)dbAdd("logs",msg);
-renderChat();
+if(persist)dbAdd("logs",{r:msg.r,t:msg.t,ts:msg.ts});
+if(draw)renderChat();
 return msg;
 }
+const addMsg=(r,t,persist=true,live=false,wait=false)=>pushMsg(r,t,persist,live,wait,true);
 
 function stopGenerating(){
 if(!activeCtrl)return;
 reqSeq++;clearInterval(waitTimer);
 try{activeCtrl.abort()}catch{}
-activeCtrl=null;setBusyUI(false);
-history.forEach(m=>{if(m.live){delete m.live;if(m.wait){delete m.wait;m.t="Stopped."}else m.t=m.t+" (stopped)"}});
+activeCtrl=null;setBusyUI(false);stopSpeak();
+history.forEach(m=>{if(m.live){delete m.live;if(m.wait){delete m.wait;m.t="Stopped."}else m.t=m.t+" (stopped)";dbAdd("logs",{r:m.r,t:m.t,ts:m.ts})}});
 saveJ(K.chat,history);renderChat();
 }
 
@@ -607,16 +617,16 @@ async function sendMsg(raw){
 const text=(raw??$("inp-msg").value).trim();if(!text)return;$("inp-msg").value="";
 if(text.toLowerCase()==="/dial"){openDial();return}
 const seq=++reqSeq;
-clearInterval(waitTimer);
+clearInterval(waitTimer);stopSpeak();
 if(activeCtrl){try{activeCtrl.abort()}catch{}activeCtrl=null}
-history.forEach(m=>{if(m.live){delete m.live;if(m.wait){delete m.wait;m.t="Cancelled."}}});
+history.forEach(m=>{if(m.live){delete m.live;if(m.wait){delete m.wait;m.t="Cancelled."}dbAdd("logs",{r:m.r,t:m.t,ts:m.ts})}});
 learnIdentityFromChat(text);
 const facts=extractFacts(text);
 const recalled=dbReady?recallMemoriesSync(text,8):await recallMemories(text,8);
 if(seq!==reqSeq)return;
-addMsg("u",text,true,false,false);
+pushMsg("u",text,true,false,false,false);
 const initSt=recalled.length?`Checking ${recalled.length} ${recalled.length===1?"memory":"memories"}...`:"Checking context...";
-const aiMsg=addMsg("a",initSt,false,true,true);
+const aiMsg=pushMsg("a",initSt,false,true,true,true);
 saveFacts(facts,"auto").catch(()=>{});
 const setSt=s=>{if(seq!==reqSeq||!aiMsg.wait)return;aiMsg.t=s;const st=$("live-st");if(st)st.textContent=s};
 let reply="";
@@ -661,14 +671,14 @@ $("ftr-cache").textContent=`7-Day Cache: ${wxCache?.daily?"Synced":"Pending"} ($
 
 /* Memory Manager UI */
 async function renderMemList(){
-memCache=await dbAll("memories");
+const db=await openDB();if(db)memCache=await dbAll("memories");
 $("mem-cnt").textContent=memCache.length;
 const q=($("mem-q").value||"").toLowerCase().trim();
 const items=memCache.slice().reverse().filter(m=>!q||m.text.toLowerCase().includes(q));
 const el=$("mem-list");
 if(!items.length){el.innerHTML=`<div style="padding:16px;text-align:center;font-size:13px;color:var(--muted)">No saved memories yet. Chat naturally or add/import memories below.</div>`;return}
 el.innerHTML=items.map(m=>`<div class="mem-item"><div><div>${esc(m.text)}</div><div class="mem-sub">${esc(new Date(m.ts).toLocaleDateString("en-US"))} · ${esc(m.source||"auto")}</div></div><button type="button" class="btn-d btn-sm" data-del="${m.id}">Delete</button></div>`).join("");
-el.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{await dbDel("memories",Number(b.dataset.del));await renderMemList();updateStatus()});
+el.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{const delId=Number(b.dataset.del);await dbDel("memories",delId);memCache=memCache.filter(m=>m.id!==delId);await renderMemList();updateStatus()});
 }
 function showMemSt(msg){const s=$("mem-st");s.textContent=msg;s.classList.remove("hidden")}
 $("btn-mem").onclick=()=>{clrConfirm=0;$("btn-mem-clr").textContent="Clear All";$("mem-st").classList.add("hidden");$("m-mem").classList.add("on");renderMemList()};
@@ -720,13 +730,16 @@ if(hasDial)openDial();
 $("btn-prof").onclick=openProf;$("btn-prof-x").onclick=$("btn-prof-cancel").onclick=()=>$("m-prof").classList.remove("on");
 
 window.__onNativeVoice=(txt,err)=>{
-listening=false;$("btn-mic").classList.remove("rec");
+clearTimeout(nativeVoiceTm);listening=false;$("btn-mic").classList.remove("rec");
 if(txt&&String(txt).trim())sendMsg(String(txt).trim());
 else if(err)addMsg("a","Voice input is unavailable on this device. Please type your message.");
 };
 $("btn-mic").onclick=()=>{
 if(window.AndroidBridge?.startVoice){
+if(listening)return;
 listening=true;$("btn-mic").classList.add("rec");
+clearTimeout(nativeVoiceTm);
+nativeVoiceTm=setTimeout(()=>{listening=false;$("btn-mic").classList.remove("rec")},15000);
 window.AndroidBridge.startVoice(cfg.voice.lang||"en-IN");
 return;
 }
@@ -744,21 +757,27 @@ recog.start();
 
 $("btn-voice").onclick=()=>{$("v-on").checked=!!cfg.voice.on;$("v-lang").value=cfg.voice.lang||"en-IN";$("v-pitch").value=cfg.voice.pitch;$("v-pitch-val").textContent=cfg.voice.pitch;$("v-rate").value=cfg.voice.rate;$("v-rate-val").textContent=cfg.voice.rate;$("m-voice").classList.add("on")};
 $("v-pitch").oninput=()=>$("v-pitch-val").textContent=$("v-pitch").value;$("v-rate").oninput=()=>$("v-rate-val").textContent=$("v-rate").value;
-$("btn-v-stop").onclick=()=>{if("speechSynthesis"in window)window.speechSynthesis.cancel();window.AndroidBridge?.stopSpeak?.()};
+$("btn-v-stop").onclick=stopSpeak;
 $("btn-v-test").onclick=()=>{cfg.voice={on:true,lang:$("v-lang").value,pitch:Number($("v-pitch").value),rate:Number($("v-rate").value)};speak(`Hello ${prof?.name||"there"}! I am Pocket AI. How does my voice sound?`)};
 $("btn-v-save").onclick=$("btn-v-x").onclick=()=>{cfg.voice={on:$("v-on").checked,lang:$("v-lang").value,pitch:Number($("v-pitch").value),rate:Number($("v-rate").value)};saveJ(K.cfg,cfg);updateStatus();$("m-voice").classList.remove("on")};
 
+function showFbMailto(prefix,label,href){
+const st=$("fb-status");
+st.textContent=prefix+" ";
+const a=document.createElement("a");a.href=href;a.textContent=label;
+st.appendChild(a);
+}
 $("btn-fb").onclick=()=>{$("fb-status").classList.add("hidden");$("m-fb").classList.add("on")};$("btn-fb-x").onclick=$("btn-fb-cancel").onclick=()=>$("m-fb").classList.remove("on");
 $("f-fb").onsubmit=async e=>{
 e.preventDefault();const msg=$("fb-msg").value.trim();if(!msg)return;
 const p=prof||{name:"Guest",age:"N/A",tone:"Auto"},st=$("fb-status");
 st.classList.remove("hidden");st.textContent="Sending feedback...";
 const mailto=`mailto:${DEFAULTS.feedbackEmail}?subject=${encodeURIComponent("Pocket AI Feedback ("+DEFAULTS.version+")")}&body=${encodeURIComponent(`Name: ${p.name||"Guest"}\nAge: ${p.age||"N/A"}\nTone: ${p.tone}\nVersion: ${DEFAULTS.version}\n\n${msg}`)}`;
-if(!isNetOnline()){st.innerHTML=`Offline mode: <a href="${mailto}">Send via Email app</a>`;return}
+if(!isNetOnline()){showFbMailto("Offline mode:","Send via Email app",mailto);return}
 try{
 const r=await fetch(`https://formsubmit.co/ajax/${DEFAULTS.feedbackEmail}`,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({name:p.name||"Guest",age:p.age||"N/A",tone:p.tone,appVersion:DEFAULTS.version,message:msg,_subject:"Pocket AI Feedback"})});
 if(r.ok){st.textContent="Thank you! Your feedback has been sent.";$("fb-msg").value=""}else throw 1;
-}catch{st.innerHTML=`Could not send directly. <a href="${mailto}">Send via Email (${DEFAULTS.feedbackEmail})</a>`}
+}catch{showFbMailto("Could not send directly.",`Send via Email (${DEFAULTS.feedbackEmail})`,mailto)}
 };
 
 function openDial(){dialStr="";$("dial-scr").textContent="_";$("m-dial").classList.add("on")}
@@ -783,7 +802,26 @@ $("btn-dev-x").onclick=()=>$("m-dev").classList.remove("on");
 function applyDev(){cfg.systemPrompt=$("dev-prompt").value;cfg.models=$("dev-models").value.split(",").map(s=>s.trim()).filter(Boolean);if(!cfg.models.length)cfg.models=DEFAULTS.models;cfg.voice.pitch=Number($("dev-pitch").value)||1;cfg.voice.rate=Number($("dev-speed").value)||1;cfg.customCss=$("dev-css").value;let err="";try{const m=JSON.parse($("dev-mods").value||"[]");if(Array.isArray(m))saveJ(K.mods,m)}catch{err+="Invalid Mods JSON. "}try{const g=JSON.parse($("dev-gk").value||"[]");if(Array.isArray(g))cfg.customGk=g}catch{err+="Invalid GK JSON."}saveJ(K.cfg,cfg);applyCss();updateStatus();if(err){$("dev-st").textContent=err;$("dev-st").classList.remove("hidden");return false}return true}
 $("btn-dev-apply").onclick=()=>{if(applyDev())$("m-dev").classList.remove("on")};
 $("btn-dev-reset").onclick=()=>{localStorage.removeItem(K.cfg);localStorage.removeItem(K.mods);cfg=JSON.parse(JSON.stringify(DEFAULTS));applyCss();updateStatus();openDev()};
-$("btn-dev-export").onclick=()=>{if(!applyDev())return;const doc=document.documentElement.cloneNode(true);doc.querySelectorAll('script[src*="/@vite"],script[src*="vite"],link[href*="/@vite"]').forEach(n=>n.remove());doc.querySelectorAll(".modal.on,.egg-bar.on,.alien.on").forEach(n=>n.classList.remove("on"));const ch=doc.querySelector("#chat");if(ch)ch.innerHTML="";const cs=doc.querySelector("#custom-css");if(cs)cs.textContent=cfg.customCss||"";const nd={version:DEFAULTS.version,feedbackEmail:DEFAULTS.feedbackEmail,systemPrompt:cfg.systemPrompt,models:cfg.models,customCss:cfg.customCss,voice:cfg.voice,customGk:cfg.customGk||[]};const sc=doc.querySelector("#app-script");if(sc)sc.textContent=sc.textContent.replace(/\/\*MODS_S\*\/[\s\S]*?\/\*MODS_E\*\//,`/*MODS_S*/const INTERNAL_MODS = ${JSON.stringify(loadJ(K.mods,INTERNAL_MODS))};/*MODS_E*/`).replace(/\/\*CFG_S\*\/[\s\S]*?\/\*CFG_E\*\//,`/*CFG_S*/const DEFAULTS=${JSON.stringify(nd)};/*CFG_E*/`);dlText("pocketai-companion.html","text/html;charset=utf-8","<!doctype html>\n"+doc.outerHTML)};
+$("btn-dev-export").onclick=()=>{
+if(!applyDev())return;
+const doc=document.documentElement.cloneNode(true);
+doc.classList.remove("dark");
+doc.querySelectorAll('script[src*="/@vite"],script[src*="vite"],link[href*="/@vite"]').forEach(n=>n.remove());
+doc.querySelectorAll(".modal.on,.egg-bar.on,.alien.on").forEach(n=>n.classList.remove("on"));
+doc.querySelectorAll(".off,.stop,.rec").forEach(n=>n.classList.remove("off","stop","rec"));
+const mt=doc.querySelector("#meta-theme");if(mt)mt.setAttribute("content","#FFFFFF");
+const ch=doc.querySelector("#chat");if(ch)ch.innerHTML="";
+const ml=doc.querySelector("#mem-list");if(ml)ml.innerHTML="";
+const mc=doc.querySelector("#mem-cnt");if(mc)mc.textContent="0";
+const ht=doc.querySelector("#hdr-title");if(ht)ht.textContent=prof?.aiName||"Pocket AI";
+const hnt=doc.querySelector("#hdr-net-txt");if(hnt)hnt.textContent="Online";
+const fc=doc.querySelector("#ftr-cache");if(fc)fc.textContent="7-Day Cache: Syncing...";
+const sb=doc.querySelector("#btn-send");if(sb){sb.innerHTML=SEND_SVG;sb.title="Send";sb.setAttribute("aria-label","Send")}
+const cs=doc.querySelector("#custom-css");if(cs)cs.textContent=cfg.customCss||"";
+const nd={version:DEFAULTS.version,feedbackEmail:DEFAULTS.feedbackEmail,systemPrompt:cfg.systemPrompt,models:cfg.models,customCss:cfg.customCss,voice:cfg.voice,customGk:cfg.customGk||[]};
+const sc=doc.querySelector("#app-script");if(sc)sc.textContent=sc.textContent.replace(/\/\*MODS_S\*\/[\s\S]*?\/\*MODS_E\*\//,`/*MODS_S*/const INTERNAL_MODS = ${JSON.stringify(loadJ(K.mods,INTERNAL_MODS))};/*MODS_E*/`).replace(/\/\*CFG_S\*\/[\s\S]*?\/\*CFG_E\*\//,`/*CFG_S*/const DEFAULTS=${JSON.stringify(nd)};/*CFG_E*/`);
+dlText("pocketai-companion.html","text/html;charset=utf-8","<!doctype html>\n"+doc.outerHTML);
+};
 
 window.__onBackPress=()=>{
 if($("alien-ov").classList.contains("on")){$("btn-alien-exit").click();return true}
@@ -791,7 +829,8 @@ const openModal=document.querySelector(".modal.on");
 if(openModal){openModal.classList.remove("on");return true}
 return false;
 };
-$("btn-new").onclick=()=>{stopGenerating();history=[];saveJ(K.chat,[]);dbClear("logs");renderChat()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")window.__onBackPress()});
+$("btn-new").onclick=()=>{stopGenerating();stopSpeak();history=[];saveJ(K.chat,[]);dbClear("logs");renderChat()};
 $("hdr-net").onclick=()=>{updateStatus();syncWeather()};
 $("btn-send").onclick=()=>{if(activeCtrl)stopGenerating();else sendMsg()};
 $("inp-msg").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(!activeCtrl)sendMsg()}};
