@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "DostAI"
+rootProject.name = "PocketAI"
 include(":app")

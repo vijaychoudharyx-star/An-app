@@ -3,14 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DostAI — AI Companion</title>
-<meta name="description" content="Lightweight personalized AI companion with IndexedDB deep memory, 7-day offline weather & GK cache, free email feedback, and hidden dial-pad studio.">
-<meta property="og:title" content="DostAI — AI Companion">
-<meta property="og:description" content="Lightweight personalized AI companion with IndexedDB deep memory and 7-day offline cache.">
+<title>Pocket AI — Personal Voice Companion</title>
+<meta name="description" content="Pocket AI: personalized online & offline voice companion with IndexedDB deep memory, 7-day weather & GK cache, free email feedback, and hidden dial-pad studio.">
+<meta property="og:title" content="Pocket AI — Personal Voice Companion">
+<meta property="og:description" content="Pocket AI: personalized online & offline voice companion with IndexedDB deep memory and 7-day cache.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://text.pollinations.ai" crossorigin>
 <link rel="dns-prefetch" href="https://text.pollinations.ai">
-<style id="base-css">*{box-sizing:border-box;margin:0;padding:0}:root{--bg:#FFFFFF;--surf:#FFFFFF;--surf2:#F0F4F9;--surf3:#E3E8EF;--ink:#1F1F1F;--muted:#5F6368;--acc:#1A73E8;--acc-soft:#D3E3FD;--acc-ink:#FFFFFF;--err:#B3261E;--bdr:1px solid #E1E3E1;--sh:0 1px 3px rgba(0,0,0,.07),0 4px 14px rgba(0,0,0,.05)}html.dark{--bg:#131314;--surf:#1E1F20;--surf2:#282A2C;--surf3:#333537;--ink:#E3E3E3;--muted:#9AA0A6;--acc:#8AB4F8;--acc-soft:#004A77;--acc-ink:#062E6F;--err:#F2B8B5;--bdr:1px solid #3C4043;--sh:0 2px 8px rgba(0,0,0,.35)}html,body{height:100%;background:var(--bg);color:var(--ink);font-family:'Google Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;transition:background .18s,color .18s}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:var(--surf2);color:var(--ink);padding:8px 14px;min-height:40px;font-weight:500;border-radius:24px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background .15s,transform .1s}button:hover{background:var(--surf3)}button:active{transform:scale(.98)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.btn-p{background:var(--acc);color:var(--acc-ink)}.btn-p:hover{filter:brightness(1.06);background:var(--acc)}.btn-d{background:rgba(179,38,30,.12);color:var(--err)}.btn-d:hover{background:rgba(179,38,30,.2)}.btn-sm{padding:6px 12px;min-height:36px;font-size:13px}.icon-btn{width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;background:transparent}.icon-btn:hover{background:var(--surf2)}input,select,textarea{width:100%;border:var(--bdr);background:var(--surf2);padding:10px 14px;border-radius:16px;min-height:42px}textarea{min-height:76px;resize:vertical}.ico{width:18px;height:18px;fill:currentColor;flex-shrink:0}.app{max-width:900px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:var(--bg)}.hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;background:var(--bg);flex-shrink:0}.brand{display:flex;align-items:center;gap:8px;min-width:0}.brand-mark{width:28px;height:28px;border-radius:50%;background:var(--acc-soft);color:var(--acc);display:flex;align-items:center;justify-content:center;flex-shrink:0}.brand h1{font-size:18px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.net{font-size:12px;color:var(--muted);white-space:nowrap}.hdr-acts{display:flex;align-items:center;gap:6px;flex-shrink:0}@media(max-width:600px){.hdr{padding:8px 10px}.hdr-acts .lbl{display:none}.hdr-acts .btn-sm{padding:0;width:36px;min-height:36px;border-radius:50%}.net{display:none}}.egg-bar{display:none;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px;background:var(--acc-soft);color:var(--ink);font-size:13px;font-weight:500;border-radius:16px;margin:0 16px 6px}.egg-bar.on{display:flex}.chat{flex:1;overflow-y:auto;padding:12px 18px 20px;display:flex;flex-direction:column;gap:14px}.welcome{margin:auto;width:100%;max-width:640px;padding:16px 4px;display:flex;flex-direction:column;gap:14px}.welcome h2{font-size:clamp(26px,4vw,36px);font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}.welcome p{font-size:15px;color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.chip{background:var(--surf2);color:var(--ink);border-radius:24px;padding:10px 16px;font-size:13px;font-weight:500;min-height:40px;white-space:nowrap}.chip:hover{background:var(--surf3)}.msg{max-width:84%;word-wrap:break-word;white-space:pre-wrap;font-size:15px}.msg.u{align-self:flex-end;background:var(--surf2);padding:12px 18px;border-radius:24px}.msg.a{align-self:flex-start;display:flex;gap:12px;align-items:flex-start;max-width:92%;padding:4px 2px}.ai-av{width:28px;height:28px;border-radius:50%;background:var(--acc-soft);color:var(--acc);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}.ai-av.spin svg{animation:dost-spin 2.2s ease-in-out infinite}.typing-pill{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:20px;background:var(--surf2);color:var(--muted);font-size:13px;font-weight:500;margin-top:2px}.dots{display:inline-flex;align-items:center;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--acc);display:inline-block;animation:dost-dot 1.2s ease-in-out infinite}.dots i:nth-child(2){animation-delay:.16s}.dots i:nth-child(3){animation-delay:.32s}@keyframes dost-dot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}@keyframes dost-spin{0%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.12) rotate(180deg)}100%{transform:scale(1) rotate(360deg)}}.msg-body{flex:1;min-width:0}.msg-meta{font-size:11px;color:var(--muted);margin-bottom:2px;font-weight:500}.dock{padding:6px 16px 10px;background:var(--bg);flex-shrink:0}.pill-bar{display:flex;align-items:center;gap:6px;background:var(--surf2);border-radius:28px;padding:6px 8px 6px 16px;box-shadow:var(--sh);border:var(--bdr)}.pill-bar input{flex:1;border:0;background:transparent;padding:6px 4px;min-height:40px;border-radius:0;outline:none}.pill-bar input:focus-visible{outline:none}.mic-btn{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:transparent;color:var(--ink)}.mic-btn:hover{background:var(--surf3)}.mic-btn.rec{background:var(--err);color:#fff}.send-btn{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:var(--acc);color:var(--acc-ink)}.ftr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding:0 8px;font-size:11px;color:var(--muted)}.ver-btn{background:transparent;padding:2px 6px;min-height:24px;font-size:11px;color:var(--muted);font-weight:500;border-radius:12px}.ver-btn:hover{background:var(--surf2);color:var(--ink)}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.48);backdrop-filter:blur(3px);z-index:50;align-items:center;justify-content:center;padding:12px}.modal.on{display:flex}.box{width:100%;max-width:480px;max-height:90dvh;overflow-y:auto;background:var(--surf);border:var(--bdr);border-radius:28px;box-shadow:0 12px 36px rgba(0,0,0,.22);padding:20px}.box-lg{max-width:680px}.box-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;margin-bottom:12px;border-bottom:var(--bdr)}.box-hdr h2{font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px}.fld{margin-bottom:11px}.fld label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}.row-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}.dial-scr{border:var(--bdr);border-radius:16px;background:var(--surf2);color:var(--ink);font-family:ui-monospace,Menlo,monospace;padding:12px;font-size:22px;font-weight:700;letter-spacing:3px;text-align:right;min-height:48px;margin-bottom:12px;overflow-x:auto}.dial-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dial-pad button{min-height:48px;font-size:17px;border-radius:24px}.alien{display:none;position:fixed;inset:0;background:#000;color:#00ff41;z-index:80;flex-direction:column;align-items:center;justify-content:center;padding:16px}.alien.on{display:flex}.alien canvas{position:absolute;inset:0;width:100%;height:100%}.alien-card{position:relative;z-index:2;max-width:420px;background:#031407;border:2px solid #00ff41;border-radius:24px;padding:22px;text-align:center}.alien-card h2{font-size:18px;margin-bottom:8px}.alien-card p{font-size:14px;margin-bottom:14px}.note{font-size:12px;padding:10px 12px;border-radius:16px;background:var(--surf2);margin-top:8px}.mem-list{max-height:210px;overflow-y:auto;border:var(--bdr);border-radius:18px;background:var(--surf2);margin:8px 0}.mem-item{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:10px 12px;border-bottom:var(--bdr);background:var(--surf);font-size:13px}.mem-item:last-child{border-bottom:0}.mem-sub{font-size:11px;color:var(--muted);margin-top:2px}.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}.hidden{display:none!important}</style>
+<link rel="preconnect" href="https://en.wikipedia.org" crossorigin>
+<style id="base-css">*{box-sizing:border-box;margin:0;padding:0}:root{--bg:#FFFFFF;--surf:#FFFFFF;--surf2:#F0F4F9;--surf3:#E3E8EF;--ink:#1F1F1F;--muted:#5F6368;--acc:#1A73E8;--acc-soft:#D3E3FD;--acc-ink:#FFFFFF;--err:#B3261E;--ok:#1E8E3E;--bdr:1px solid #E1E3E1;--sh:0 1px 3px rgba(0,0,0,.07),0 4px 14px rgba(0,0,0,.05)}html.dark{--bg:#131314;--surf:#1E1F20;--surf2:#282A2C;--surf3:#333537;--ink:#E3E3E3;--muted:#9AA0A6;--acc:#8AB4F8;--acc-soft:#004A77;--acc-ink:#062E6F;--err:#F2B8B5;--ok:#81C995;--bdr:1px solid #3C4043;--sh:0 2px 8px rgba(0,0,0,.35)}html,body{height:100%;background:var(--bg);color:var(--ink);font-family:'Google Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;transition:background .18s,color .18s}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:var(--surf2);color:var(--ink);padding:8px 14px;min-height:40px;font-weight:500;border-radius:24px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background .15s,transform .1s}button:hover{background:var(--surf3)}button:active{transform:scale(.98)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.btn-p{background:var(--acc);color:var(--acc-ink)}.btn-p:hover{filter:brightness(1.06);background:var(--acc)}.btn-d{background:rgba(179,38,30,.12);color:var(--err)}.btn-d:hover{background:rgba(179,38,30,.2)}.btn-sm{padding:6px 12px;min-height:36px;font-size:13px}.icon-btn{width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;background:transparent}.icon-btn:hover{background:var(--surf2)}input,select,textarea{width:100%;border:var(--bdr);background:var(--surf2);padding:10px 14px;border-radius:16px;min-height:42px}textarea{min-height:76px;resize:vertical}.ico{width:18px;height:18px;fill:currentColor;flex-shrink:0}.app{max-width:900px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:var(--bg)}.hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;background:var(--bg);flex-shrink:0}.brand{display:flex;align-items:center;gap:8px;min-width:0}.brand-mark{width:28px;height:28px;border-radius:50%;background:var(--acc-soft);color:var(--acc);display:flex;align-items:center;justify-content:center;flex-shrink:0}.brand h1{font-size:18px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.net{font-size:12px;color:var(--muted);white-space:nowrap;display:inline-flex;align-items:center;gap:5px;cursor:pointer;background:transparent;padding:2px 6px;min-height:24px;border-radius:12px}.net:hover{background:var(--surf2)}.net-dot{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}.net.off .net-dot{background:var(--err)}.hdr-acts{display:flex;align-items:center;gap:6px;flex-shrink:0}@media(max-width:600px){.hdr{padding:8px 10px}.hdr-acts .lbl{display:none}.hdr-acts .btn-sm{padding:0;width:36px;min-height:36px;border-radius:50%}.net{display:none}}.egg-bar{display:none;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px;background:var(--acc-soft);color:var(--ink);font-size:13px;font-weight:500;border-radius:16px;margin:0 16px 6px}.egg-bar.on{display:flex}.chat{flex:1;overflow-y:auto;padding:12px 18px 20px;display:flex;flex-direction:column;gap:14px}.welcome{margin:auto;width:100%;max-width:640px;padding:16px 4px;display:flex;flex-direction:column;gap:14px}.welcome h2{font-size:clamp(26px,4vw,36px);font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}.welcome p{font-size:15px;color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.chip{background:var(--surf2);color:var(--ink);border-radius:24px;padding:10px 16px;font-size:13px;font-weight:500;min-height:40px;white-space:nowrap}.chip:hover{background:var(--surf3)}.msg{max-width:84%;word-wrap:break-word;white-space:pre-wrap;font-size:15px}.msg.u{align-self:flex-end;background:var(--surf2);padding:12px 18px;border-radius:24px}.msg.a{align-self:flex-start;display:flex;gap:12px;align-items:flex-start;max-width:92%;padding:4px 2px}.ai-av{width:28px;height:28px;border-radius:50%;background:var(--acc-soft);color:var(--acc);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}.ai-av.spin svg{animation:dost-spin 2.2s ease-in-out infinite}.typing-pill{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:20px;background:var(--surf2);color:var(--muted);font-size:13px;font-weight:500;margin-top:2px}.dots{display:inline-flex;align-items:center;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--acc);display:inline-block;animation:dost-dot 1.2s ease-in-out infinite}.dots i:nth-child(2){animation-delay:.16s}.dots i:nth-child(3){animation-delay:.32s}@keyframes dost-dot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}@keyframes dost-spin{0%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.12) rotate(180deg)}100%{transform:scale(1) rotate(360deg)}}.msg-body{flex:1;min-width:0}.msg-meta{font-size:11px;color:var(--muted);margin-bottom:2px;font-weight:500;display:flex;align-items:center;gap:8px}.copy-btn{background:transparent;padding:2px 6px;min-height:20px;font-size:11px;color:var(--muted);border-radius:10px}.copy-btn:hover{background:var(--surf2);color:var(--ink)}.dock{padding:6px 16px 10px;background:var(--bg);flex-shrink:0}.pill-bar{display:flex;align-items:center;gap:6px;background:var(--surf2);border-radius:28px;padding:6px 8px 6px 16px;box-shadow:var(--sh);border:var(--bdr)}.pill-bar input{flex:1;border:0;background:transparent;padding:6px 4px;min-height:40px;border-radius:0;outline:none}.pill-bar input:focus-visible{outline:none}.mic-btn{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:transparent;color:var(--ink)}.mic-btn:hover{background:var(--surf3)}.mic-btn.rec{background:var(--err);color:#fff}.send-btn{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:var(--acc);color:var(--acc-ink)}.send-btn.stop{background:var(--err);color:#fff}.ftr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding:0 8px;font-size:11px;color:var(--muted)}.ver-btn{background:transparent;padding:2px 6px;min-height:24px;font-size:11px;color:var(--muted);font-weight:500;border-radius:12px}.ver-btn:hover{background:var(--surf2);color:var(--ink)}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.48);backdrop-filter:blur(3px);z-index:50;align-items:center;justify-content:center;padding:12px}.modal.on{display:flex}.box{width:100%;max-width:480px;max-height:90dvh;overflow-y:auto;background:var(--surf);border:var(--bdr);border-radius:28px;box-shadow:0 12px 36px rgba(0,0,0,.22);padding:20px}.box-lg{max-width:680px}.box-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;margin-bottom:12px;border-bottom:var(--bdr)}.box-hdr h2{font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px}.fld{margin-bottom:11px}.fld label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}.row-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}.dial-scr{border:var(--bdr);border-radius:16px;background:var(--surf2);color:var(--ink);font-family:ui-monospace,Menlo,monospace;padding:12px;font-size:22px;font-weight:700;letter-spacing:3px;text-align:right;min-height:48px;margin-bottom:12px;overflow-x:auto}.dial-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dial-pad button{min-height:48px;font-size:17px;border-radius:24px}.alien{display:none;position:fixed;inset:0;background:#000;color:#00ff41;z-index:80;flex-direction:column;align-items:center;justify-content:center;padding:16px}.alien.on{display:flex}.alien canvas{position:absolute;inset:0;width:100%;height:100%}.alien-card{position:relative;z-index:2;max-width:420px;background:#031407;border:2px solid #00ff41;border-radius:24px;padding:22px;text-align:center}.alien-card h2{font-size:18px;margin-bottom:8px}.alien-card p{font-size:14px;margin-bottom:14px}.note{font-size:12px;padding:10px 12px;border-radius:16px;background:var(--surf2);margin-top:8px}.mem-list{max-height:210px;overflow-y:auto;border:var(--bdr);border-radius:18px;background:var(--surf2);margin:8px 0}.mem-item{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:10px 12px;border-bottom:var(--bdr);background:var(--surf);font-size:13px}.mem-item:last-child{border-bottom:0}.mem-sub{font-size:11px;color:var(--muted);margin-top:2px}.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}.hidden{display:none!important}</style>
 <style id="custom-css"></style>
 </head>
 <body>
@@ -18,10 +19,11 @@
   <header class="hdr">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg></div>
-      <h1 id="hdr-title">DostAI</h1>
-      <span class="net" id="hdr-net">· Online</span>
+      <h1 id="hdr-title">Pocket AI</h1>
+      <button type="button" class="net" id="hdr-net" title="Refresh Online Status & Weather"><span class="net-dot"></span><span id="hdr-net-txt">Online</span></button>
     </div>
     <div class="hdr-acts">
+      <button type="button" class="btn-sm" id="btn-new" title="New Chat" aria-label="New Chat"><svg class="ico" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg><span class="lbl">New</span></button>
       <button type="button" class="btn-sm" id="btn-voice" title="Voice Settings" aria-label="Voice Settings"><svg class="ico" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg><span class="lbl" id="lbl-voice">Voice On</span></button>
       <button type="button" class="btn-sm" id="btn-mem" title="Memory Bank" aria-label="Memory Bank"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6c0 1.4.5 2.7 1.3 3.7L8 16h8l.7-3.3C17.5 11.7 18 10.4 18 9a6 6 0 0 0-6-6zm-3 15v2h6v-2H9z"/></svg><span class="lbl">Memory</span></button>
       <button type="button" class="btn-sm" id="btn-prof" title="Profile" aria-label="Profile"><svg class="ico" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg><span class="lbl">Profile</span></button>
@@ -33,11 +35,11 @@
   <main class="chat" id="chat" aria-live="polite"></main>
   <footer class="dock">
     <div class="pill-bar">
-      <input type="text" id="inp-msg" placeholder="Ask anything..." autocomplete="off">
+      <input type="text" id="inp-msg" placeholder="Ask Pocket AI anything..." autocomplete="off">
       <button type="button" class="mic-btn" id="btn-mic" title="Voice Input" aria-label="Voice Input"><svg class="ico" viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button>
       <button type="button" class="send-btn" id="btn-send" title="Send" aria-label="Send"><svg class="ico" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
     </div>
-    <div class="ftr"><span id="ftr-cache">7-Day Cache: Syncing...</span><button type="button" class="ver-btn" id="btn-ver" aria-label="App Version">v1.0</button></div>
+    <div class="ftr"><span id="ftr-cache">7-Day Cache: Syncing...</span><button type="button" class="ver-btn" id="btn-ver" aria-label="App Version">v1.1</button></div>
   </footer>
 </div>
 
@@ -46,7 +48,7 @@
     <div class="box-hdr"><h2>Profile &amp; Preferences</h2><button type="button" class="icon-btn" id="btn-prof-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
     <form id="f-prof">
       <div class="fld"><label for="p-name">Your Name</label><input id="p-name" maxlength="40" placeholder="Optional — I can also learn this in chat"></div>
-      <div class="fld"><label for="p-ai">Companion Name</label><input id="p-ai" required maxlength="30" value="DostAI"></div>
+      <div class="fld"><label for="p-ai">Companion Name</label><input id="p-ai" required maxlength="30" value="Pocket AI"></div>
       <div class="fld"><label for="p-age">Your Age (Optional)</label><input id="p-age" type="number" min="5" max="120" placeholder="e.g., 16, 22, 35"></div>
       <div class="fld"><label for="p-tone">Conversation Tone</label><select id="p-tone"><option value="Auto (Age & Language Mirroring)">Auto (Age &amp; Language Mirroring)</option><option value="Playful & Roasting">Playful &amp; Roasting</option><option value="Friendly & Casual">Friendly &amp; Casual</option><option value="Direct & Serious">Direct &amp; Serious</option><option value="Respectful & Calm">Respectful &amp; Calm</option></select></div>
       <div class="fld"><label for="p-city">City or Village (for 7-Day Weather)</label><input id="p-city" maxlength="60" value="Bihar, India"></div>
@@ -132,7 +134,7 @@
 (()=>{
 "use strict";
 /*MODS_S*/const INTERNAL_MODS = [];/*MODS_E*/
-/*CFG_S*/const DEFAULTS={version:"v1.0",feedbackEmail:"choudharyvijay112233@gmail.com",systemPrompt:"You are {{AI_NAME}}, a smart, warm personal AI companion. Address {{USER_NAME}} naturally when known. Mirror the user's language automatically: if they write in English, reply in natural casual English; if they write in Hindi or Hinglish, reply in natural casual Hinglish using 'tu', 'yaar', 'abe', 'bhai' with playful age-based roasting on easy questions. Never force forms—casually learn the user's name and age during normal conversation if not yet known.",models:["openai-fast","openai","mistral","searchgpt"],customCss:"",voice:{on:true,lang:"en-IN",pitch:1.0,rate:1.0},customGk:[]};/*CFG_E*/
+/*CFG_S*/const DEFAULTS={version:"v1.1",feedbackEmail:"choudharyvijay112233@gmail.com",systemPrompt:"You are {{AI_NAME}}, a smart, warm personal AI companion. Address {{USER_NAME}} naturally when known. Mirror the user's language automatically: if they write in English, reply in natural casual English; if they write in Hindi or Hinglish, reply in natural casual Hinglish using 'tu', 'yaar', 'abe', 'bhai' with playful age-based roasting on easy questions. Never force forms—casually learn the user's name and age during normal conversation if not yet known.",models:["openai-fast","openai"],customCss:"",voice:{on:true,lang:"en-IN",pitch:1.0,rate:1.0},customGk:[]};/*CFG_E*/
 
 const BASE_GK=[
 ["capital india rajdhani bharat delhi","The capital of India is New Delhi (shifted from Kolkata in 1911)."],
@@ -201,12 +203,14 @@ const loadJ=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d
 const saveJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 
 let cfg=Object.assign({},DEFAULTS,loadJ(K.cfg,{}));
-if(JSON.stringify(cfg.models)==='["openai","mistral","searchgpt","openai-fast"]')cfg.models=DEFAULTS.models.slice();
+if(!Array.isArray(cfg.models)||cfg.models.includes("mistral")||cfg.models.includes("searchgpt"))cfg.models=DEFAULTS.models.slice();
 cfg.voice=Object.assign({},DEFAULTS.voice,cfg.voice||{});
-let prof=loadJ(K.prof,null)||{name:"",aiName:"DostAI",age:null,tone:"Auto (Age & Language Mirroring)",city:"Bihar, India",extra:""};
+let prof=loadJ(K.prof,null)||{name:"",aiName:"Pocket AI",age:null,tone:"Auto (Age & Language Mirroring)",city:"Bihar, India",extra:""};
+if(!prof.aiName||prof.aiName==="DostAI"){prof.aiName="Pocket AI";saveJ(K.prof,prof)}
 let qaCache=loadJ(K.qa,[]),history=loadJ(K.chat,[]),wxCache=loadJ(K.wx,null);
 let eggMode=0,eggCycle=0,dialStr="",recog=null,listening=false,audioCtx=null,alienRaf=0,memCache=[],dbReady=false,clrConfirm=0,activeCtrl=null,reqSeq=0,waitTimer=0;
 let dark=localStorage.getItem(K.dark)==="1";
+const isNetOnline=()=>typeof window.AndroidBridge?.isOnline==="function"?!!window.AndroidBridge.isOnline():navigator.onLine;
 
 /* Theme Toggle */
 function applyTheme(){
@@ -214,6 +218,7 @@ document.documentElement.classList.toggle("dark",dark);
 $("ico-dark").innerHTML=dark
 ?'<path d="M12 7a5 5 0 1 0 5 5 5 5 0 0 0-5-5zm0-5v3h0V2zm0 17v3h0v-3zM2 12h3H2zm17 0h3h-3zM4.22 4.22l2.12 2.12-2.12-2.12zm13.44 13.44l2.12 2.12-2.12-2.12zm2.12-13.44l-2.12 2.12 2.12-2.12zM6.34 17.66l-2.12 2.12 2.12-2.12z"/>'
 :'<path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>';
+window.AndroidBridge?.setDark?.(dark);
 }
 $("btn-dark").onclick=()=>{dark=!dark;localStorage.setItem(K.dark,dark?"1":"0");applyTheme()};
 
@@ -335,7 +340,7 @@ return c===0?"Clear sky":c<=3?"Partly cloudy":c<=48?"Foggy":c<=67?"Rain":c<=77?"
 }
 
 function buildSystemPrompt(recalled=[]){
-const uName=prof?.name||"friend",aiName=prof?.aiName||"DostAI",ageStr=prof?.age?String(prof.age):"unknown";
+const uName=prof?.name||"friend",aiName=prof?.aiName||"Pocket AI",ageStr=prof?.age?String(prof.age):"unknown";
 let s=(cfg.systemPrompt||DEFAULTS.systemPrompt).replace(/\{\{AI_NAME\}\}/g,aiName).replace(/\{\{USER_NAME\}\}/g,uName).replace(/\{\{AGE\}\}/g,ageStr);
 s+="\nUser Name: "+(prof?.name||"not yet known")+" | Age: "+ageStr+"\n"+getToneRule(prof||{});
 if(wxCache?.daily)s+=`\nWeather(${wxCache.resolvedName||prof?.city||"Bihar, India"}): ${wxCache.daily.temperature_2m_min[0]}-${wxCache.daily.temperature_2m_max[0]}°C, ${wmoText(wxCache.daily.weathercode[0],false)}.`;
@@ -347,7 +352,7 @@ return s;
 }
 
 async function syncWeather(){
-if(!navigator.onLine)return;
+if(!isNetOnline())return;
 const cityRaw=(prof?.city||"Bihar, India").trim()||"Bihar, India",q=cityRaw.split(",")[0].trim()||"Patna";
 try{
 let lat=25.5941,lon=85.1376,resName=cityRaw;
@@ -383,7 +388,7 @@ return name?`${name}, ${core}`:core;
 }
 
 function offlineAnswer(q,recalled=[]){
-const ql=q.toLowerCase().trim(),hi=isHinglish(q),city=prof?.city||"Bihar, India",aiName=prof?.aiName||"DostAI";
+const ql=q.toLowerCase().trim(),hi=isHinglish(q),city=prof?.city||"Bihar, India",aiName=prof?.aiName||"Pocket AI";
 for(const m of INTERNAL_MODS.concat(loadJ(K.mods,[])))if(m?.trigger&&ql.includes(String(m.trigger).toLowerCase()))return m.reply||"Mod active!";
 const m=tryMath(q);if(m)return styleOff(`${m.expr} = ${m.val}`,Math.abs(m.val)<500,hi);
 if(/\b(time|samay|baje|date|tarikh|aaj ka din|day|today's date|current time)\b/i.test(ql)){
@@ -430,15 +435,15 @@ return c?String(c).trim():"";
 }catch{return t}
 }
 
-async function streamFast(model,msgs,onChunk,outerCtrl){
+async function streamFast(model,msgs,onChunk,outerCtrl,onStatus){
 const ctrl=new AbortController(),onAbort=()=>ctrl.abort();
 if(outerCtrl){if(outerCtrl.signal.aborted)throw 1;outerCtrl.signal.addEventListener("abort",onAbort,{once:true})}
-let tm=setTimeout(()=>ctrl.abort(),4800);
+let tm=setTimeout(()=>ctrl.abort(),7000);
 try{
 const res=await fetch("https://text.pollinations.ai/openai",{
 method:"POST",
 headers:{"Content-Type":"application/json","Accept":"text/event-stream, application/json"},
-body:JSON.stringify({model,messages:msgs,stream:true,max_tokens:320,temperature:0.7,seed:Math.random()*9999|0}),
+body:JSON.stringify({model,messages:msgs,stream:true,max_tokens:1024,temperature:0.7,seed:Math.random()*9999|0}),
 signal:ctrl.signal
 });
 clearTimeout(tm);
@@ -446,8 +451,8 @@ if(!res.ok)throw 1;
 const ct=(res.headers.get("content-type")||"").toLowerCase();
 if(res.body&&(ct.includes("event-stream")||ct.includes("stream"))){
 const rdr=res.body.getReader(),dec=new TextDecoder();
-let buf="",acc="",gotAny=false;
-const bump=()=>{clearTimeout(tm);tm=setTimeout(()=>ctrl.abort(),6000)};
+let buf="",acc="",gotAny=false,reasoned=false;
+const bump=()=>{clearTimeout(tm);tm=setTimeout(()=>ctrl.abort(),7000)};
 bump();
 while(true){
 const{value,done}=await rdr.read();
@@ -461,8 +466,9 @@ if(!s||!s.startsWith("data:"))continue;
 const payload=s.slice(5).trim();
 if(payload==="[DONE]")continue;
 try{
-const d=JSON.parse(payload);
-const delta=d?.choices?.[0]?.delta?.content??d?.choices?.[0]?.text??d?.content??"";
+const d=JSON.parse(payload),dl=d?.choices?.[0]?.delta;
+const delta=dl?.content??d?.choices?.[0]?.text??d?.content??"";
+if(dl?.reasoning&&!gotAny&&!reasoned){reasoned=true;onStatus?.("Thinking deeply...")}
 if(delta){acc+=delta;gotAny=true;onChunk?.(acc)}
 }catch{}
 }
@@ -483,73 +489,97 @@ if(outerCtrl)outerCtrl.signal.removeEventListener("abort",onAbort);
 }
 }
 
-async function raceCandidates(cands,msgs,outerCtrl){
-if(!cands.length)throw 1;
-const ctrls=[];
-return new Promise((resolve,reject)=>{
-let settled=false,pending=cands.length;
-const abortAll=except=>ctrls.forEach(c=>{if(c!==except)try{c.abort()}catch{}});
-const onOuter=()=>{abortAll(null);if(!settled){settled=true;reject(1)}};
-if(outerCtrl){if(outerCtrl.signal.aborted){reject(1);return}outerCtrl.signal.addEventListener("abort",onOuter,{once:true})}
-cands.forEach(({url,model})=>{
-const ctrl=new AbortController();ctrls.push(ctrl);
-const tm=setTimeout(()=>ctrl.abort(),5500);
-fetch(url,{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({model,messages:msgs,max_tokens:320,temperature:0.7,seed:Math.random()*9999|0}),
-signal:ctrl.signal
-}).then(async res=>{
-clearTimeout(tm);
-if(!res.ok)throw 1;
-const txt=extractPollinationsText(await res.text());
-if(!txt)throw 1;
-if(!settled){
-settled=true;
-if(outerCtrl)outerCtrl.signal.removeEventListener("abort",onOuter);
-abortAll(ctrl);
-resolve(txt);
+async function fetchWithTimeout(url,opts,ms,outerCtrl){
+const ctrl=new AbortController(),onAbort=()=>ctrl.abort();
+if(outerCtrl){if(outerCtrl.signal.aborted)throw 1;outerCtrl.signal.addEventListener("abort",onAbort,{once:true})}
+const tm=setTimeout(()=>ctrl.abort(),ms);
+try{return await fetch(url,Object.assign({},opts,{signal:ctrl.signal}))}
+finally{clearTimeout(tm);if(outerCtrl)outerCtrl.signal.removeEventListener("abort",onAbort)}
 }
-}).catch(()=>{
-clearTimeout(tm);
-if(--pending===0&&!settled){
-if(outerCtrl)outerCtrl.signal.removeEventListener("abort",onOuter);
-reject(1);
-}
-});
-});
-});
+
+async function searchLiveWiki(q,outerCtrl){
+const terms=tok(q).slice(0,5).join(" ")||q.trim();
+if(!terms||terms.length<2)return"";
+try{
+const sr=await fetchWithTimeout(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(terms)}&srlimit=1&utf8=1&format=json&origin=*`,{},4500,outerCtrl);
+if(!sr.ok)return"";
+const sj=await sr.json(),title=sj?.query?.search?.[0]?.title;
+if(!title)return"";
+const sum=await fetchWithTimeout(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`,{},4500,outerCtrl);
+if(!sum.ok)return"";
+const jd=await sum.json();
+return jd?.extract?`${jd.extract.slice(0,520)}\n\n(Live online summary: ${jd.title})`: "";
+}catch{return""}
 }
 
 async function askOnline(txt,recalled=[],onChunk,outerCtrl,onStatus){
 const msgs=[{role:"system",content:buildSystemPrompt(recalled)}].concat(history.filter(m=>!m.live).slice(-4).map(m=>({role:m.r==="u"?"user":"assistant",content:m.t})),[{role:"user",content:txt}]);
 const models=(cfg.models?.length?cfg.models:DEFAULTS.models).filter(Boolean);
-onStatus?.("Connecting to AI...");
+onStatus?.("Connecting to Pocket AI...");
 try{
-return await streamFast(models[0]||"openai-fast",msgs,onChunk,outerCtrl);
+return await streamFast(models[0]||"openai-fast",msgs,onChunk,outerCtrl,onStatus);
 }catch{
 if(outerCtrl?.signal?.aborted)throw 1;
-onStatus?.("Trying fastest backup route...");
-const cands=[];
-models.slice(0,3).forEach(m=>cands.push({url:"https://text.pollinations.ai/",model:m}));
-if(models[1])cands.push({url:"https://text.pollinations.ai/openai",model:models[1]});
-return await raceCandidates(cands,msgs,outerCtrl);
 }
+onStatus?.("Switching online server...");
+await new Promise(r=>setTimeout(r,250));
+if(outerCtrl?.signal?.aborted)throw 1;
+try{
+const r2=await fetchWithTimeout("https://text.pollinations.ai/",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({model:models[1]||"openai",messages:msgs,seed:Math.random()*9999|0})
+},7000,outerCtrl);
+if(r2.ok){
+const t2=extractPollinationsText(await r2.text());
+if(t2){onChunk?.(t2);return t2}
+}
+}catch{if(outerCtrl?.signal?.aborted)throw 1}
+onStatus?.("Trying direct online route...");
+try{
+const shortSys=`You are ${prof?.aiName||"Pocket AI"}. Mirror user language (${isHinglish(txt)?"casual Hinglish":"casual English"}). User:${prof?.name||"friend"}.`;
+const r3=await fetchWithTimeout(`https://text.pollinations.ai/${encodeURIComponent(txt)}?model=openai&system=${encodeURIComponent(shortSys)}`,{},6500,outerCtrl);
+if(r3.ok){
+const t3=extractPollinationsText(await r3.text());
+if(t3){onChunk?.(t3);return t3}
+}
+}catch{if(outerCtrl?.signal?.aborted)throw 1}
+onStatus?.("Searching live web knowledge...");
+const wiki=await searchLiveWiki(txt,outerCtrl);
+if(wiki){onChunk?.(wiki);return wiki}
+throw 1;
 }
 
-function speak(txt){if(!cfg.voice.on||!("speechSynthesis"in window))return;try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt.replace(/[\u{1F300}-\u{1FAFF}]/gu,"").slice(0,500)),vs=window.speechSynthesis.getVoices(),hi=isHinglish(txt),pk=vs.find(v=>(hi?/hi[-_]IN/i:/en[-_]IN/i).test(v.lang))||vs.find(v=>/en[-_]IN|hi[-_]IN/i.test(v.lang))||vs[0];if(pk)u.voice=pk;u.lang=pk?pk.lang:cfg.voice.lang;u.pitch=Number(cfg.voice.pitch)||1;u.rate=Number(cfg.voice.rate)||1;window.speechSynthesis.speak(u)}catch{}}
+function speak(txt){
+if(!cfg.voice.on)return;
+const clean=txt.replace(/[\u{1F300}-\u{1FAFF}]/gu,"").slice(0,500),hi=isHinglish(txt);
+const lang=hi?"hi-IN":(cfg.voice.lang||"en-IN"),pitch=Number(cfg.voice.pitch)||1,rate=Number(cfg.voice.rate)||1;
+if(window.AndroidBridge?.speak){window.AndroidBridge.speak(clean,lang,pitch,rate);return}
+if(!("speechSynthesis"in window))return;
+try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(clean),vs=window.speechSynthesis.getVoices(),pk=vs.find(v=>(hi?/hi[-_]IN/i:/en[-_]IN/i).test(v.lang))||vs.find(v=>/en[-_]IN|hi[-_]IN/i.test(v.lang))||vs[0];if(pk)u.voice=pk;u.lang=pk?pk.lang:lang;u.pitch=pitch;u.rate=rate;window.speechSynthesis.speak(u)}catch{}
+}
 
 const STAR_SVG='<svg class="ico" viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>';
+const SEND_SVG='<svg class="ico" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>';
+const STOP_SVG='<svg class="ico" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>';
+function setBusyUI(busy){
+const b=$("btn-send");if(!b)return;
+b.classList.toggle("stop",busy);
+b.innerHTML=busy?STOP_SVG:SEND_SVG;
+b.title=busy?"Stop Generating":"Send";
+b.setAttribute("aria-label",busy?"Stop Generating":"Send");
+}
 function renderChat(){
 const el=$("chat");
 if(!history.length){
 const greet=prof?.name?`Hello ${esc(prof.name)}, how can I help?`:"Hello, how can I help?";
-el.innerHTML=`<div class="welcome"><h2>${greet}</h2><p>Ask anything in English or Hinglish. Your 7-day offline weather, IndexedDB memory, and knowledge pack are ready.</p><div class="chips"><button type="button" class="chip" data-q="What's today's weather?">Today's weather</button><button type="button" class="chip" data-q="Show my 7-day weather forecast">7-day forecast</button><button type="button" class="chip" data-q="25 * 18 + 120">25 * 18 + 120</button><button type="button" class="chip" data-q="Tell me an interesting GK fact about India">India GK fact</button></div></div>`;
+el.innerHTML=`<div class="welcome"><h2>${greet}</h2><p>Ask Pocket AI anything in English or Hinglish. Live online AI, web search fallback, IndexedDB memory, and 7-day offline cache are ready.</p><div class="chips"><button type="button" class="chip" data-q="What's today's weather?">Today's weather</button><button type="button" class="chip" data-q="Show my 7-day weather forecast">7-day forecast</button><button type="button" class="chip" data-q="25 * 18 + 120">25 * 18 + 120</button><button type="button" class="chip" data-q="Tell me an interesting GK fact about India">India GK fact</button></div></div>`;
 el.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>sendMsg(b.dataset.q));return;
 }
-el.innerHTML=history.map(m=>m.r==="u"
+el.innerHTML=history.map((m,i)=>m.r==="u"
 ?`<div class="msg u">${esc(m.t)}</div>`
-:`<div class="msg a"><div class="ai-av${m.live?' spin':''}" aria-hidden="true">${STAR_SVG}</div><div class="msg-body"><div class="msg-meta">${esc(prof?.aiName||"DostAI")} · ${esc(m.ts||"")}</div>${m.wait?`<div id="live-msg"><div class="typing-pill"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="live-st">${esc(m.t)}</span></div></div>`:`<div${m.live?' id="live-msg"':""}>${esc(m.t)}</div>`}</div></div>`).join("");
+:`<div class="msg a"><div class="ai-av${m.live?' spin':''}" aria-hidden="true">${STAR_SVG}</div><div class="msg-body"><div class="msg-meta"><span>${esc(prof?.aiName||"Pocket AI")} · ${esc(m.ts||"")}</span>${m.live?"":`<button type="button" class="copy-btn" data-cp="${i}" aria-label="Copy reply">Copy</button>`}</div>${m.wait?`<div id="live-msg"><div class="typing-pill"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="live-st">${esc(m.t)}</span></div></div>`:`<div${m.live?' id="live-msg"':""}>${esc(m.t)}</div>`}</div></div>`).join("");
+el.querySelectorAll("[data-cp]").forEach(b=>b.onclick=async()=>{const txt=history[Number(b.dataset.cp)]?.t||"";try{await navigator.clipboard.writeText(txt);b.textContent="Copied";setTimeout(()=>{b.textContent="Copy"},1200)}catch{}});
 el.scrollTop=el.scrollHeight;
 }
 
@@ -562,6 +592,15 @@ if(!live)saveJ(K.chat,history);
 if(persist)dbAdd("logs",msg);
 renderChat();
 return msg;
+}
+
+function stopGenerating(){
+if(!activeCtrl)return;
+reqSeq++;clearInterval(waitTimer);
+try{activeCtrl.abort()}catch{}
+activeCtrl=null;setBusyUI(false);
+history.forEach(m=>{if(m.live){delete m.live;if(m.wait){delete m.wait;m.t="Stopped."}else m.t=m.t+" (stopped)"}});
+saveJ(K.chat,history);renderChat();
 }
 
 async function sendMsg(raw){
@@ -584,8 +623,8 @@ let reply="";
 const modHit=INTERNAL_MODS.concat(loadJ(K.mods,[])).find(m=>m?.trigger&&text.toLowerCase().includes(String(m.trigger).toLowerCase()));
 const localHit=modHit?.reply?modHit.reply:fastLocalReply(text,recalled);
 if(localHit)reply=localHit;
-else if(navigator.onLine){
-const ctrl=new AbortController();activeCtrl=ctrl;
+else if(isNetOnline()){
+const ctrl=new AbortController();activeCtrl=ctrl;setBusyUI(true);
 const stages=["Waiting for response...","Thinking deeply...","Almost ready..."];
 let si=0;
 waitTimer=setInterval(()=>{if(seq===reqSeq&&aiMsg.wait&&si<stages.length)setSt(stages[si++]);else clearInterval(waitTimer)},1500);
@@ -601,18 +640,20 @@ qaCache.unshift({q:text,a:reply});if(qaCache.length>100)qaCache=qaCache.slice(0,
 }catch{
 if(seq!==reqSeq)return;
 reply=offlineAnswer(text,recalled);
-}finally{clearInterval(waitTimer);if(activeCtrl===ctrl)activeCtrl=null}
+}finally{clearInterval(waitTimer);if(activeCtrl===ctrl){activeCtrl=null;setBusyUI(false)}}
 }else reply=offlineAnswer(text,recalled);
 if(seq!==reqSeq)return;
-clearInterval(waitTimer);
+clearInterval(waitTimer);setBusyUI(false);
 delete aiMsg.live;delete aiMsg.wait;aiMsg.t=reply;aiMsg.ts=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
 if(!history.includes(aiMsg)){history.push(aiMsg);if(history.length>60)history=history.slice(-60)}
 saveJ(K.chat,history);dbAdd("logs",{r:"a",t:reply,ts:aiMsg.ts});renderChat();speak(reply);
 }
 
 function updateStatus(){
-$("hdr-title").textContent=prof?.aiName||"DostAI";
-$("hdr-net").textContent="· "+(navigator.onLine?"Online":"Offline");
+$("hdr-title").textContent=prof?.aiName||"Pocket AI";
+const on=isNetOnline();
+$("hdr-net").classList.toggle("off",!on);
+$("hdr-net-txt").textContent=on?"Online":"Offline";
 $("lbl-voice").textContent=cfg.voice.on?"Voice On":"Voice Off";
 const city=wxCache?.resolvedName||prof?.city||"Bihar, India";
 $("ftr-cache").textContent=`7-Day Cache: ${wxCache?.daily?"Synced":"Pending"} (${city}) · ${memCache.length} Memories · ${qaCache.length} Q&As`;
@@ -660,25 +701,35 @@ function dlText(name,mime,txt){if(window.AndroidBridge?.shareFile){window.Androi
 $("btn-mem-exp").onclick=async()=>{
 memCache=await dbAll("memories");
 const data={exportedAt:new Date().toISOString(),profile:prof,memoryCount:memCache.length,memories:memCache};
-dlText("dostai-memories-backup.json","application/json",JSON.stringify(data,null,2));
+dlText("pocketai-memories-backup.json","application/json",JSON.stringify(data,null,2));
 showMemSt(`Exported ${memCache.length} memories.`);
 };
 
 function openProf(){
 $("m-prof").classList.add("on");
-$("p-name").value=prof.name||"";$("p-ai").value=prof.aiName||"DostAI";$("p-age").value=prof.age||"";
+$("p-name").value=prof.name||"";$("p-ai").value=prof.aiName||"Pocket AI";$("p-age").value=prof.age||"";
 $("p-tone").value=prof.tone||"Auto (Age & Language Mirroring)";$("p-city").value=prof.city||"Bihar, India";$("p-extra").value=prof.extra||"";
 }
 $("f-prof").onsubmit=e=>{
 e.preventDefault();let extra=$("p-extra").value.trim();const hasDial=extra.includes("#DIAL#");
 if(hasDial)extra=extra.replace(/#DIAL#/g,"").trim();
-prof={name:$("p-name").value.trim(),aiName:$("p-ai").value.trim()||"DostAI",age:$("p-age").value?Number($("p-age").value):null,tone:$("p-tone").value,city:$("p-city").value.trim()||"Bihar, India",extra};
+prof={name:$("p-name").value.trim(),aiName:$("p-ai").value.trim()||"Pocket AI",age:$("p-age").value?Number($("p-age").value):null,tone:$("p-tone").value,city:$("p-city").value.trim()||"Bihar, India",extra};
 saveJ(K.prof,prof);$("m-prof").classList.remove("on");updateStatus();renderChat();syncWeather();
 if(hasDial)openDial();
 };
 $("btn-prof").onclick=openProf;$("btn-prof-x").onclick=$("btn-prof-cancel").onclick=()=>$("m-prof").classList.remove("on");
 
+window.__onNativeVoice=(txt,err)=>{
+listening=false;$("btn-mic").classList.remove("rec");
+if(txt&&String(txt).trim())sendMsg(String(txt).trim());
+else if(err)addMsg("a","Voice input is unavailable on this device. Please type your message.");
+};
 $("btn-mic").onclick=()=>{
+if(window.AndroidBridge?.startVoice){
+listening=true;$("btn-mic").classList.add("rec");
+window.AndroidBridge.startVoice(cfg.voice.lang||"en-IN");
+return;
+}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!SR){addMsg("a","Voice input is not supported in this browser. Please type your message.");return}
 if(listening&&recog){recog.stop();return}
@@ -693,8 +744,8 @@ recog.start();
 
 $("btn-voice").onclick=()=>{$("v-on").checked=!!cfg.voice.on;$("v-lang").value=cfg.voice.lang||"en-IN";$("v-pitch").value=cfg.voice.pitch;$("v-pitch-val").textContent=cfg.voice.pitch;$("v-rate").value=cfg.voice.rate;$("v-rate-val").textContent=cfg.voice.rate;$("m-voice").classList.add("on")};
 $("v-pitch").oninput=()=>$("v-pitch-val").textContent=$("v-pitch").value;$("v-rate").oninput=()=>$("v-rate-val").textContent=$("v-rate").value;
-$("btn-v-stop").onclick=()=>{if("speechSynthesis"in window)window.speechSynthesis.cancel()};
-$("btn-v-test").onclick=()=>{cfg.voice={on:true,lang:$("v-lang").value,pitch:Number($("v-pitch").value),rate:Number($("v-rate").value)};speak(`Hello ${prof?.name||"there"}! How does my voice sound?`)};
+$("btn-v-stop").onclick=()=>{if("speechSynthesis"in window)window.speechSynthesis.cancel();window.AndroidBridge?.stopSpeak?.()};
+$("btn-v-test").onclick=()=>{cfg.voice={on:true,lang:$("v-lang").value,pitch:Number($("v-pitch").value),rate:Number($("v-rate").value)};speak(`Hello ${prof?.name||"there"}! I am Pocket AI. How does my voice sound?`)};
 $("btn-v-save").onclick=$("btn-v-x").onclick=()=>{cfg.voice={on:$("v-on").checked,lang:$("v-lang").value,pitch:Number($("v-pitch").value),rate:Number($("v-rate").value)};saveJ(K.cfg,cfg);updateStatus();$("m-voice").classList.remove("on")};
 
 $("btn-fb").onclick=()=>{$("fb-status").classList.add("hidden");$("m-fb").classList.add("on")};$("btn-fb-x").onclick=$("btn-fb-cancel").onclick=()=>$("m-fb").classList.remove("on");
@@ -702,10 +753,10 @@ $("f-fb").onsubmit=async e=>{
 e.preventDefault();const msg=$("fb-msg").value.trim();if(!msg)return;
 const p=prof||{name:"Guest",age:"N/A",tone:"Auto"},st=$("fb-status");
 st.classList.remove("hidden");st.textContent="Sending feedback...";
-const mailto=`mailto:${DEFAULTS.feedbackEmail}?subject=${encodeURIComponent("DostAI Feedback ("+DEFAULTS.version+")")}&body=${encodeURIComponent(`Name: ${p.name||"Guest"}\nAge: ${p.age||"N/A"}\nTone: ${p.tone}\nVersion: ${DEFAULTS.version}\n\n${msg}`)}`;
-if(!navigator.onLine){st.innerHTML=`Offline mode: <a href="${mailto}">Send via Email app</a>`;return}
+const mailto=`mailto:${DEFAULTS.feedbackEmail}?subject=${encodeURIComponent("Pocket AI Feedback ("+DEFAULTS.version+")")}&body=${encodeURIComponent(`Name: ${p.name||"Guest"}\nAge: ${p.age||"N/A"}\nTone: ${p.tone}\nVersion: ${DEFAULTS.version}\n\n${msg}`)}`;
+if(!isNetOnline()){st.innerHTML=`Offline mode: <a href="${mailto}">Send via Email app</a>`;return}
 try{
-const r=await fetch(`https://formsubmit.co/ajax/${DEFAULTS.feedbackEmail}`,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({name:p.name||"Guest",age:p.age||"N/A",tone:p.tone,appVersion:DEFAULTS.version,message:msg,_subject:"DostAI Feedback"})});
+const r=await fetch(`https://formsubmit.co/ajax/${DEFAULTS.feedbackEmail}`,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({name:p.name||"Guest",age:p.age||"N/A",tone:p.tone,appVersion:DEFAULTS.version,message:msg,_subject:"Pocket AI Feedback"})});
 if(r.ok){st.textContent="Thank you! Your feedback has been sent.";$("fb-msg").value=""}else throw 1;
 }catch{st.innerHTML=`Could not send directly. <a href="${mailto}">Send via Email (${DEFAULTS.feedbackEmail})</a>`}
 };
@@ -732,9 +783,18 @@ $("btn-dev-x").onclick=()=>$("m-dev").classList.remove("on");
 function applyDev(){cfg.systemPrompt=$("dev-prompt").value;cfg.models=$("dev-models").value.split(",").map(s=>s.trim()).filter(Boolean);if(!cfg.models.length)cfg.models=DEFAULTS.models;cfg.voice.pitch=Number($("dev-pitch").value)||1;cfg.voice.rate=Number($("dev-speed").value)||1;cfg.customCss=$("dev-css").value;let err="";try{const m=JSON.parse($("dev-mods").value||"[]");if(Array.isArray(m))saveJ(K.mods,m)}catch{err+="Invalid Mods JSON. "}try{const g=JSON.parse($("dev-gk").value||"[]");if(Array.isArray(g))cfg.customGk=g}catch{err+="Invalid GK JSON."}saveJ(K.cfg,cfg);applyCss();updateStatus();if(err){$("dev-st").textContent=err;$("dev-st").classList.remove("hidden");return false}return true}
 $("btn-dev-apply").onclick=()=>{if(applyDev())$("m-dev").classList.remove("on")};
 $("btn-dev-reset").onclick=()=>{localStorage.removeItem(K.cfg);localStorage.removeItem(K.mods);cfg=JSON.parse(JSON.stringify(DEFAULTS));applyCss();updateStatus();openDev()};
-$("btn-dev-export").onclick=()=>{if(!applyDev())return;const doc=document.documentElement.cloneNode(true);doc.querySelectorAll('script[src*="/@vite"],script[src*="vite"],link[href*="/@vite"]').forEach(n=>n.remove());doc.querySelectorAll(".modal.on,.egg-bar.on,.alien.on").forEach(n=>n.classList.remove("on"));const ch=doc.querySelector("#chat");if(ch)ch.innerHTML="";const cs=doc.querySelector("#custom-css");if(cs)cs.textContent=cfg.customCss||"";const nd={version:DEFAULTS.version,feedbackEmail:DEFAULTS.feedbackEmail,systemPrompt:cfg.systemPrompt,models:cfg.models,customCss:cfg.customCss,voice:cfg.voice,customGk:cfg.customGk||[]};const sc=doc.querySelector("#app-script");if(sc)sc.textContent=sc.textContent.replace(/\/\*MODS_S\*\/[\s\S]*?\/\*MODS_E\*\//,`/*MODS_S*/const INTERNAL_MODS = ${JSON.stringify(loadJ(K.mods,INTERNAL_MODS))};/*MODS_E*/`).replace(/\/\*CFG_S\*\/[\s\S]*?\/\*CFG_E\*\//,`/*CFG_S*/const DEFAULTS=${JSON.stringify(nd)};/*CFG_E*/`);dlText("dostai-companion.html","text/html;charset=utf-8","<!doctype html>\n"+doc.outerHTML)};
+$("btn-dev-export").onclick=()=>{if(!applyDev())return;const doc=document.documentElement.cloneNode(true);doc.querySelectorAll('script[src*="/@vite"],script[src*="vite"],link[href*="/@vite"]').forEach(n=>n.remove());doc.querySelectorAll(".modal.on,.egg-bar.on,.alien.on").forEach(n=>n.classList.remove("on"));const ch=doc.querySelector("#chat");if(ch)ch.innerHTML="";const cs=doc.querySelector("#custom-css");if(cs)cs.textContent=cfg.customCss||"";const nd={version:DEFAULTS.version,feedbackEmail:DEFAULTS.feedbackEmail,systemPrompt:cfg.systemPrompt,models:cfg.models,customCss:cfg.customCss,voice:cfg.voice,customGk:cfg.customGk||[]};const sc=doc.querySelector("#app-script");if(sc)sc.textContent=sc.textContent.replace(/\/\*MODS_S\*\/[\s\S]*?\/\*MODS_E\*\//,`/*MODS_S*/const INTERNAL_MODS = ${JSON.stringify(loadJ(K.mods,INTERNAL_MODS))};/*MODS_E*/`).replace(/\/\*CFG_S\*\/[\s\S]*?\/\*CFG_E\*\//,`/*CFG_S*/const DEFAULTS=${JSON.stringify(nd)};/*CFG_E*/`);dlText("pocketai-companion.html","text/html;charset=utf-8","<!doctype html>\n"+doc.outerHTML)};
 
-$("btn-send").onclick=()=>sendMsg();$("inp-msg").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();sendMsg()}};
+window.__onBackPress=()=>{
+if($("alien-ov").classList.contains("on")){$("btn-alien-exit").click();return true}
+const openModal=document.querySelector(".modal.on");
+if(openModal){openModal.classList.remove("on");return true}
+return false;
+};
+$("btn-new").onclick=()=>{stopGenerating();history=[];saveJ(K.chat,[]);dbClear("logs");renderChat()};
+$("hdr-net").onclick=()=>{updateStatus();syncWeather()};
+$("btn-send").onclick=()=>{if(activeCtrl)stopGenerating();else sendMsg()};
+$("inp-msg").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(!activeCtrl)sendMsg()}};
 window.addEventListener("online",()=>{updateStatus();syncWeather()});window.addEventListener("offline",updateStatus);
 applyTheme();applyCss();initDB();syncWeather();
 })();

@@ -1,12 +1,12 @@
 {
-  "name": "react-example",
+  "name": "pocket-ai",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
-    "build:apk": "vite build && mkdir -p android/app/src/main/assets && cp dist/index.html android/app/src/main/assets/index.html",
+    "build:apk": "vite build && node -e \"const fs=require('fs');fs.mkdirSync('android/app/src/main/assets',{recursive:true});fs.copyFileSync('dist/index.html','android/app/src/main/assets/index.html')\"",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
