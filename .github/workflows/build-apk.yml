@@ -44,6 +44,7 @@ jobs:
           fi
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "sdk.dir=$SDK_ROOT" > android/local.properties
           [ -d "$SDK_ROOT/platform-tools" ] && echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
 
           SM=""
@@ -82,11 +83,31 @@ jobs:
       - name: Build Debug & Release APKs
         working-directory: android
         run: |
-          gradle --version
-          gradle assembleDebug --no-daemon --max-workers=2 --stacktrace --console=plain
-          gradle assembleRelease --no-daemon --max-workers=2 --stacktrace --console=plain
+          set +e
+          gradle --version > "$RUNNER_TEMP/gradle-build.log" 2>&1
+          gradle assembleDebug --no-daemon --max-workers=2 --stacktrace --console=plain >> "$RUNNER_TEMP/gradle-build.log" 2>&1
+          RC=$?
+          if [ $RC -eq 0 ]; then
+            gradle assembleRelease --no-daemon --max-workers=2 --stacktrace --console=plain >> "$RUNNER_TEMP/gradle-build.log" 2>&1
+            RC=$?
+          fi
+          set -e
+          cat "$RUNNER_TEMP/gradle-build.log"
+          if [ $RC -ne 0 ]; then
+            {
+              echo "### APK Build Failed (exit code $RC)"
+              echo '```'
+              tail -n 60 "$RUNNER_TEMP/gradle-build.log"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit $RC
+          fi
           test -s app/build/outputs/apk/debug/app-debug.apk
           test -s app/build/outputs/apk/release/app-release.apk
+          {
+            echo "### Pocket AI APKs Built Successfully"
+            ls -lh app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/release/app-release.apk
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v5
