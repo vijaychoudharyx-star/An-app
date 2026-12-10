@@ -291,7 +291,7 @@ public class MainActivity extends AppCompatActivity {
                     Window w = getWindow();
                     int color = Color.parseColor(isDark ? "#131314" : "#FFFFFF");
                     w.getDecorView().setBackgroundColor(color);
-                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+                    if (Build.VERSION.SDK_INT < 35) {
                         w.setStatusBarColor(color);
                         w.setNavigationBarColor(color);
                     }

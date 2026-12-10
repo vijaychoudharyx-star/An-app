@@ -68,12 +68,23 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
         with:
-          gradle-version: '8.7'
+          gradle-version: '8.9'
+
+      - name: Verify Gradle 8.9 on PATH
+        run: |
+          GRADLE_VER="$(gradle --version 2>/dev/null || true)"
+          if ! echo "$GRADLE_VER" | grep -q "Gradle 8\.9"; then
+            curl -fsSL -o "$RUNNER_TEMP/gradle.zip" "https://services.gradle.org/distributions/gradle-8.9-bin.zip"
+            unzip -q -o "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP/gradle-bin"
+            echo "$RUNNER_TEMP/gradle-bin/gradle-8.9/bin" >> "$GITHUB_PATH"
+          fi
 
       - name: Build Debug & Release APKs
         working-directory: android
         run: |
-          gradle assembleDebug assembleRelease --no-daemon --stacktrace
+          gradle --version
+          gradle assembleDebug --no-daemon --max-workers=2 --stacktrace --console=plain
+          gradle assembleRelease --no-daemon --max-workers=2 --stacktrace --console=plain
           test -s app/build/outputs/apk/debug/app-debug.apk
           test -s app/build/outputs/apk/release/app-release.apk
 
